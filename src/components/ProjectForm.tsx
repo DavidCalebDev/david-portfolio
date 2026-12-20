@@ -13,6 +13,9 @@ type ProjectFormProps = {
         description: string;
         client: string;
         categories: string[];
+        technologies?: string[];
+        liveUrl?: string | null;
+        githubUrl?: string | null;
         thumbnailUrl: string | null;
         galleryUrls: string[];
         isPublished?: boolean;
@@ -110,6 +113,39 @@ export default function ProjectForm({ mode = "create", projectId, initialData }:
                     className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
                     placeholder="UI/UX Design, Brand Identity, Web Development, Marketing Graphics"
                 />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Technologies (comma separated)</label>
+                <input
+                    name="technologies"
+                    defaultValue={initialData?.technologies?.join(", ") || ""}
+                    className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
+                    placeholder="Next.js, Tailwind CSS, Prisma"
+                />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label className="block text-sm font-medium text-gray-300 mb-2">Live URL</label>
+                    <input
+                        name="liveUrl"
+                        type="url"
+                        defaultValue={initialData?.liveUrl || ""}
+                        className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
+                        placeholder="https://client-site.com"
+                    />
+                </div>
+                <div>
+                    <label className="block text-sm font-medium text-gray-300 mb-2">GitHub URL</label>
+                    <input
+                        name="githubUrl"
+                        type="url"
+                        defaultValue={initialData?.githubUrl || ""}
+                        className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
+                        placeholder="https://github.com/you/repo"
+                    />
+                </div>
             </div>
 
             <div>

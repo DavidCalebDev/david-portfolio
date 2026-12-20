@@ -20,6 +20,10 @@ export default async function EditPricingPlanPage({ params }: { params: { id: st
                 initialData={{
                     name: plan.name,
                     price: plan.price,
+                    description: plan.description,
+                    features: plan.features,
+                    isPopular: plan.isPopular,
+                    ctaLabel: plan.ctaLabel,
                     order: plan.order
                 }}
             />

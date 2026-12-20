@@ -9,6 +9,10 @@ type Props = {
     initialData?: {
         name: string;
         price: string;
+        description?: string;
+        features?: string[];
+        isPopular?: boolean;
+        ctaLabel?: string;
         order: number;
     };
 };
@@ -42,11 +46,41 @@ export default function PricingForm({ mode = "create", planId, initialData }: Pr
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Price Value (e.g., $100)</label>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Price Value (e.g., $80)</label>
                 <input
                     name="price"
                     required
                     defaultValue={initialData?.price}
+                    className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Short Description</label>
+                <input
+                    name="description"
+                    defaultValue={initialData?.description || ""}
+                    placeholder="Single-page landing page"
+                    className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Features (one per line)</label>
+                <textarea
+                    name="features"
+                    rows={4}
+                    defaultValue={initialData?.features?.join("\n") || ""}
+                    placeholder={"Fast delivery\nMobile responsive\nBasic SEO"}
+                    className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Button Label</label>
+                <input
+                    name="ctaLabel"
+                    defaultValue={initialData?.ctaLabel || "Get Started"}
                     className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
                 />
             </div>
@@ -62,6 +96,16 @@ export default function PricingForm({ mode = "create", planId, initialData }: Pr
                     className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
                 />
             </div>
+
+            <label className="flex items-center space-x-2 text-sm text-gray-300">
+                <input
+                    type="checkbox"
+                    name="isPopular"
+                    defaultChecked={initialData?.isPopular ?? false}
+                    className="w-4 h-4 text-yellow-500 focus:ring-yellow-500 bg-gray-900 border-gray-700 rounded"
+                />
+                <span>Mark as &quot;Popular&quot; (highlighted badge)</span>
+            </label>
 
             <button
                 type="submit"
