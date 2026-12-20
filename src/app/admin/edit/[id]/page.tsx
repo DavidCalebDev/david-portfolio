@@ -25,8 +25,13 @@ export default async function EditProjectPage({ params }: { params: { id: string
                     description: project.description,
                     client: project.client || "",
                     categories: project.categories,
+                    technologies: project.technologies,
+                    liveUrl: project.liveUrl,
+                    githubUrl: project.githubUrl,
                     thumbnailUrl: project.thumbnailUrl,
                     galleryUrls: project.galleryUrls,
+                    isPublished: project.isPublished,
+                    isFeatured: project.isFeatured,
                 }}
             />
         </div>

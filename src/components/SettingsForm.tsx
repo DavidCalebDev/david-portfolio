@@ -17,6 +17,14 @@ type SettingsFormProps = {
         linkedinUrl: string | null;
         showWhatsApp: boolean;
         showRateService: boolean;
+        statYears?: string;
+        statYearsLabel?: string;
+        statProjects?: string;
+        statProjectsLabel?: string;
+        statReach?: string;
+        statReachLabel?: string;
+        statDedication?: string;
+        statDedicationLabel?: string;
     };
 };
 
@@ -113,6 +121,29 @@ export default function SettingsForm({ settings }: SettingsFormProps) {
                         defaultValue={settings.linkedinUrl || ""}
                         className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
                     />
+                </div>
+            </div>
+
+            <div className="space-y-3">
+                <h3 className="text-white font-medium">Hero Stats Bar</h3>
+                <p className="text-gray-400 text-sm">The 4 stat tiles shown under your hero section.</p>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <input name="statYears" defaultValue={settings.statYears || "3+"} placeholder="3+" className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white text-sm mb-1 focus:border-white focus:outline-none transition" />
+                        <input name="statYearsLabel" defaultValue={settings.statYearsLabel || "Years Experience"} placeholder="Label" className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-gray-400 text-xs focus:border-white focus:outline-none transition" />
+                    </div>
+                    <div>
+                        <input name="statProjects" defaultValue={settings.statProjects || "20+"} placeholder="20+" className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white text-sm mb-1 focus:border-white focus:outline-none transition" />
+                        <input name="statProjectsLabel" defaultValue={settings.statProjectsLabel || "Projects Completed"} placeholder="Label" className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-gray-400 text-xs focus:border-white focus:outline-none transition" />
+                    </div>
+                    <div>
+                        <input name="statReach" defaultValue={settings.statReach || "10K+"} placeholder="10K+" className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white text-sm mb-1 focus:border-white focus:outline-none transition" />
+                        <input name="statReachLabel" defaultValue={settings.statReachLabel || "Total Reach"} placeholder="Label" className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-gray-400 text-xs focus:border-white focus:outline-none transition" />
+                    </div>
+                    <div>
+                        <input name="statDedication" defaultValue={settings.statDedication || "100%"} placeholder="100%" className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white text-sm mb-1 focus:border-white focus:outline-none transition" />
+                        <input name="statDedicationLabel" defaultValue={settings.statDedicationLabel || "Dedication"} placeholder="Label" className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-gray-400 text-xs focus:border-white focus:outline-none transition" />
+                    </div>
                 </div>
             </div>
 

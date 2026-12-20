@@ -3,10 +3,28 @@
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
+async function requireAdmin() {
+    const session = await getServerSession(authOptions);
+    if (!session) {
+        throw new Error("Unauthorized");
+    }
+}
+
+// Admin use only: returns every testimonial, visible or pending.
 export async function getTestimonials() {
     return prisma.testimonial.findMany({
-        orderBy: { createdAt: 'desc' }
+        orderBy: { createdAt: "desc" }
+    });
+}
+
+// Public use: only approved testimonials should ever reach the homepage.
+export async function getVisibleTestimonials() {
+    return prisma.testimonial.findMany({
+        where: { isVisible: true },
+        orderBy: { createdAt: "desc" }
     });
 }
 
@@ -17,6 +35,7 @@ export async function getTestimonialById(id: string) {
 }
 
 export async function createTestimonial(formData: FormData) {
+    await requireAdmin();
     const text = formData.get("text") as string;
     const name = formData.get("name") as string;
     const company = formData.get("company") as string;
@@ -33,15 +52,17 @@ export async function createTestimonial(formData: FormData) {
 }
 
 export async function updateTestimonial(id: string, formData: FormData) {
+    await requireAdmin();
     const text = formData.get("text") as string;
     const name = formData.get("name") as string;
     const company = formData.get("company") as string;
     const rating = parseFloat(formData.get("rating") as string) || 5;
     const imageUrl = formData.get("imageUrl") as string || null;
+    const isVisible = formData.get("isVisible") === "on";
 
     await prisma.testimonial.update({
         where: { id },
-        data: { text, name, company, rating, imageUrl }
+        data: { text, name, company, rating, imageUrl, isVisible }
     });
 
     revalidatePath("/");
@@ -49,6 +70,7 @@ export async function updateTestimonial(id: string, formData: FormData) {
     redirect("/admin/testimonials");
 }
 
+// Public use: visitor submits feedback via the floating widget. Stays hidden until an admin approves it.
 export async function submitFeedback(formData: FormData) {
     const text = formData.get("text") as string;
     const name = formData.get("name") as string || "Anonymous visitor";
@@ -60,6 +82,7 @@ export async function submitFeedback(formData: FormData) {
 }
 
 export async function deleteTestimonial(id: string) {
+    await requireAdmin();
     await prisma.testimonial.delete({ where: { id } });
     revalidatePath("/");
     revalidatePath("/admin/testimonials");
