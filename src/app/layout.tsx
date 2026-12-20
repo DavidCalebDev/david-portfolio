@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import PageTransition from "@/components/PageTransition";
-import ThemeToggle from "@/components/ThemeToggle";
+import Navbar from "@/components/Navbar";
 import CustomCursor from "@/components/CustomCursor";
 import NoiseOverlay from "@/components/NoiseOverlay";
 import BackToTop from "@/components/BackToTop";
@@ -23,7 +23,7 @@ export default function RootLayout({
     return (
         <html lang="en" className="dark">
             <body className={`${inter.variable} ${grotesk.variable} font-sans bg-background text-foreground transition-colors duration-500`} suppressHydrationWarning>
-                <ThemeToggle />
+                <Navbar />
                 <CustomCursor />
                 <NoiseOverlay />
                 <PageTransition>

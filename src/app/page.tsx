@@ -125,10 +125,14 @@ export default async function Home() {
     }
 
     return (
-        <main className="relative bg-white dark:bg-black transition-colors duration-500">
-            <Hero settings={settings} aboutSettings={aboutSettings} />
+        <main className="relative bg-background transition-colors duration-500">
+            <div id="home">
+                <Hero settings={settings} aboutSettings={aboutSettings} />
+            </div>
             <SkillsMarquee />
-            <ServicesSection />
+            <div id="services">
+                <ServicesSection />
+            </div>
 
             <div id="work" className="py-24 bg-surface transition-colors duration-500">
                 <div className="text-center mb-14">
@@ -147,13 +151,13 @@ export default async function Home() {
                 <ContactForm />
             </div>
 
-            <footer className="text-center py-8 bg-black border-t border-gray-900 flex flex-col md:flex-row items-center justify-center space-y-2 md:space-y-0 md:space-x-4 text-sm text-gray-500">
+            <footer className="text-center py-8 bg-surface border-t border-[var(--line)] flex flex-col md:flex-row items-center justify-center space-y-2 md:space-y-0 md:space-x-4 text-sm text-muted">
                 <p>&copy; {new Date().getFullYear()} David Caleb.</p>
                 <span className="hidden md:inline">•</span>
-                <a href="/privacy" className="hover:text-white transition">Privacy Policy</a>
+                <a href="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</a>
                 <span className="hidden md:inline">•</span>
                 <p>
-                    Powered by <a href="https://fixhubtech.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition font-bold">FixHub Technology</a>
+                    Powered by <a href="https://fixhubtech.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors font-semibold">FixHub Technology</a>
                 </p>
             </footer>
             {settings.showWhatsApp !== false && (

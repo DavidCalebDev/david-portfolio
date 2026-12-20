@@ -1,0 +1,115 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import ThemeToggle from "./ThemeToggle";
+
+const links = [
+    { label: "Home", href: "#home" },
+    { label: "Services", href: "#services" },
+    { label: "Projects", href: "#work" },
+    { label: "Pricing", href: "#pricing" },
+    { label: "Contact", href: "#contact" },
+];
+
+export default function Navbar({ name = "David Caleb" }: { name?: string }) {
+    const [scrolled, setScrolled] = useState(false);
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const pathname = usePathname();
+    const isHome = pathname === "/";
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 20);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
+    useEffect(() => {
+        document.body.style.overflow = mobileOpen ? "hidden" : "";
+        return () => { document.body.style.overflow = ""; };
+    }, [mobileOpen]);
+
+    const linkHref = (href: string) => (isHome ? href : `/${href}`);
+
+    return (
+        <header
+            className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${scrolled ? "glass" : "bg-transparent"
+                }`}
+            style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+        >
+            <nav className="flex items-center justify-between px-6 lg:px-24 py-4 max-w-7xl mx-auto">
+                <Link href="/" className="font-display font-bold text-lg tracking-tight">
+                    {name.split(" ").map((w) => w[0]).join("")}
+                    <span className="hidden sm:inline"> {name}</span>
+                </Link>
+
+                <div className="hidden md:flex items-center gap-8">
+                    {links.map((l) => (
+                        <a key={l.href} href={linkHref(l.href)} className="text-sm text-muted hover:text-foreground transition-colors">
+                            {l.label}
+                        </a>
+                    ))}
+                </div>
+
+                <div className="hidden md:flex items-center gap-3">
+                    <ThemeToggle />
+                </div>
+
+                <button
+                    onClick={() => setMobileOpen(true)}
+                    className="md:hidden p-2 glass rounded-full"
+                    aria-label="Open menu"
+                >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </nav>
+
+            <AnimatePresence>
+                {mobileOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, x: "100%" }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: "100%" }}
+                        transition={{ type: "tween", duration: 0.3 }}
+                        className="fixed inset-0 z-50 bg-background flex flex-col px-8 py-8 md:hidden"
+                        style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 2rem)" }}
+                    >
+                        <div className="flex justify-between items-center mb-14">
+                            <span className="font-display font-bold text-lg">{name}</span>
+                            <button onClick={() => setMobileOpen(false)} aria-label="Close menu" className="p-2 glass rounded-full">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div className="flex flex-col gap-6">
+                            {links.map((l, i) => (
+                                <motion.a
+                                    key={l.href}
+                                    href={linkHref(l.href)}
+                                    onClick={() => setMobileOpen(false)}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.1 + i * 0.06 }}
+                                    className="font-display text-3xl font-semibold"
+                                >
+                                    {l.label}
+                                </motion.a>
+                            ))}
+                        </div>
+
+                        <div className="mt-auto flex items-center justify-between">
+                            <span className="text-sm text-muted">Theme</span>
+                            <ThemeToggle />
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </header>
+    );
+}

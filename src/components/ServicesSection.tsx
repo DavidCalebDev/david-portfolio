@@ -3,37 +3,39 @@
 import { motion } from "framer-motion";
 
 const services = [
-    { title: "Website Design", desc: "Mobile-friendly, lightning-fast, and conversion-optimized websites that build trust." },
-    { title: "Landing Pages", desc: "High-converting single-page designs crafted specifically to turn your visitors into real customers." },
-    { title: "Logo & Branding", desc: "Clean, modern, and professional logos that define your brand identity and set you apart." }
+    { title: "Website Development", desc: "Fast, modern, fully custom websites built with the latest frameworks — no cookie-cutter templates." },
+    { title: "Business Website Design", desc: "Professional sites that establish credibility and turn visitors into customers." },
+    { title: "Landing Page Development", desc: "High-converting single-page designs built specifically to drive action." },
+    { title: "UI/UX Design", desc: "Clean, intuitive interfaces designed around how real people actually use your product." },
+    { title: "Graphic Design", desc: "Logos, flyers, banners, and visual assets that make your brand instantly recognizable." },
+    { title: "Branding", desc: "Cohesive visual identity systems that carry your brand consistently across every touchpoint." },
+    { title: "Digital Creative Solutions", desc: "Content, visuals, and systems built to turn your digital presence into real opportunities." },
 ];
 
 export default function ServicesSection() {
     return (
-        <section className="bg-black py-24 px-8 lg:px-24">
+        <section className="bg-background py-24 px-6 lg:px-24">
             <div className="max-w-6xl mx-auto">
-                <div className="mb-16">
-                    <p className="text-gray-400 font-sans tracking-widest uppercase text-sm mb-2">My Services</p>
-                    <h2 className="text-3xl md:text-5xl font-serif text-white">What I Can Do For You</h2>
+                <div className="mb-16 text-center">
+                    <p className="text-muted font-display tracking-widest uppercase text-sm mb-2">My Services</p>
+                    <h2 className="text-3xl md:text-5xl font-display font-bold">What I Can Do For You</h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {services.map((service, index) => (
                         <motion.div
-                            key={index}
+                            key={service.title}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: index * 0.1 }}
-                            className="bg-gray-900 border border-gray-800 p-8 rounded-lg hover:border-white transition-colors"
+                            viewport={{ once: true, margin: "-60px" }}
+                            transition={{ duration: 0.5, delay: index * 0.07 }}
+                            className="glass p-8 rounded-2xl hover:border-accent-violet hover:-translate-y-1 transition-all duration-300"
                         >
-                            <div className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center mb-6 font-bold text-xl">
-                                {index + 1}
+                            <div className="w-11 h-11 bg-accent-gradient text-background rounded-xl flex items-center justify-center mb-6 font-display font-bold">
+                                {String(index + 1).padStart(2, "0")}
                             </div>
-                            <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
-                            <p className="text-gray-400 leading-relaxed text-sm md:text-base">
-                                {service.desc}
-                            </p>
+                            <h3 className="font-display font-semibold text-lg mb-3">{service.title}</h3>
+                            <p className="text-muted leading-relaxed text-sm">{service.desc}</p>
                         </motion.div>
                     ))}
                 </div>
