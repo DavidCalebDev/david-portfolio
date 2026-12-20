@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import PageTransition from "@/components/PageTransition";
 import ThemeToggle from "@/components/ThemeToggle";
 import CustomCursor from "@/components/CustomCursor";
 import NoiseOverlay from "@/components/NoiseOverlay";
+import BackToTop from "@/components/BackToTop";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
-    title: "David - Design Portfolio",
-    description: "Web and Graphic Designer Portfolio — Showcasing premium UI/UX, brand identity, and web development work.",
+    title: "David Caleb — Web Developer & Digital Designer",
+    description: "David Caleb builds modern, high-performance websites and digital experiences — web development, UI/UX, and graphic design.",
 };
 
 export default function RootLayout({
@@ -19,16 +20,16 @@ export default function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    // Add suppressHydrationWarning to body so next.js ignores the manual dark class addition
     return (
         <html lang="en" className="dark">
-            <body className={`${inter.variable} ${playfair.variable} font-sans bg-white dark:bg-black text-black dark:text-white transition-colors duration-500`} suppressHydrationWarning>
+            <body className={`${inter.variable} ${grotesk.variable} font-sans bg-background text-foreground transition-colors duration-500`} suppressHydrationWarning>
                 <ThemeToggle />
                 <CustomCursor />
                 <NoiseOverlay />
                 <PageTransition>
                     {children}
                 </PageTransition>
+                <BackToTop />
             </body>
         </html>
     );

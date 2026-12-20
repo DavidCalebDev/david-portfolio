@@ -12,10 +12,25 @@ const config: Config = {
             colors: {
                 background: "var(--background)",
                 foreground: "var(--foreground)",
+                surface: "var(--surface)",
+                "surface-2": "var(--surface-2)",
+                muted: "var(--muted)",
+                line: "var(--line)",
+                accent: {
+                    violet: "#7c5cff",
+                    cyan: "#3ad6d9",
+                },
             },
             fontFamily: {
                 sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
-                serif: ["var(--font-playfair)", "Playfair Display", "Georgia", "serif"],
+                display: ["var(--font-grotesk)", "Space Grotesk", "Inter", "sans-serif"],
+            },
+            backgroundImage: {
+                "accent-gradient": "linear-gradient(135deg, #7c5cff, #3ad6d9)",
+                "text-gradient": "linear-gradient(100deg, currentColor 40%, #3ad6d9 60%, #7c5cff 85%)",
+            },
+            boxShadow: {
+                glow: "0 0 40px -10px rgba(124, 92, 255, 0.45)",
             },
         },
     },

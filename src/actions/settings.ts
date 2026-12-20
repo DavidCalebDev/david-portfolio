@@ -18,7 +18,15 @@ export async function getSiteSettings() {
                 showRateService: true,
                 contactEmail: "david.caleb.vl@gmail.com",
                 githubUrl: "https://github.com/davidcaleb",
-                linkedinUrl: "https://linkedin.com/in/davidcaleb"
+                linkedinUrl: "https://linkedin.com/in/davidcaleb",
+                statYears: "3+",
+                statYearsLabel: "Years Experience",
+                statProjects: "20+",
+                statProjectsLabel: "Projects Completed",
+                statReach: "10K+",
+                statReachLabel: "Total Reach",
+                statDedication: "100%",
+                statDedicationLabel: "Dedication"
             }
         });
     }
@@ -36,18 +44,26 @@ export async function updateSiteSettings(formData: FormData, profileImage: strin
     const linkedinUrl = formData.get("linkedinUrl") as string;
     const showWhatsApp = formData.get("showWhatsApp") === "on";
     const showRateService = formData.get("showRateService") === "on";
+    const statYears = (formData.get("statYears") as string) || "3+";
+    const statYearsLabel = (formData.get("statYearsLabel") as string) || "Years Experience";
+    const statProjects = (formData.get("statProjects") as string) || "20+";
+    const statProjectsLabel = (formData.get("statProjectsLabel") as string) || "Projects Completed";
+    const statReach = (formData.get("statReach") as string) || "10K+";
+    const statReachLabel = (formData.get("statReachLabel") as string) || "Total Reach";
+    const statDedication = (formData.get("statDedication") as string) || "100%";
+    const statDedicationLabel = (formData.get("statDedicationLabel") as string) || "Dedication";
+
+    const data = {
+        name, headline, subtext, profileImage, whatsappNumber, contactEmail, githubUrl, linkedinUrl, showWhatsApp, showRateService,
+        statYears, statYearsLabel, statProjects, statProjectsLabel, statReach, statReachLabel, statDedication, statDedicationLabel,
+    };
 
     const existing = await prisma.siteSettings.findFirst();
 
     if (existing) {
-        await prisma.siteSettings.update({
-            where: { id: existing.id },
-            data: { name, headline, subtext, profileImage, whatsappNumber, contactEmail, githubUrl, linkedinUrl, showWhatsApp, showRateService }
-        });
+        await prisma.siteSettings.update({ where: { id: existing.id }, data });
     } else {
-        await prisma.siteSettings.create({
-            data: { name, headline, subtext, profileImage, whatsappNumber, contactEmail, githubUrl, linkedinUrl, showWhatsApp, showRateService }
-        });
+        await prisma.siteSettings.create({ data });
     }
 
     revalidatePath("/");
