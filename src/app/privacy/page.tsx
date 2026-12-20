@@ -5,13 +5,13 @@ export const metadata = {
 
 export default function PrivacyPolicy() {
     return (
-        <main className="min-h-screen bg-white dark:bg-black text-black dark:text-white py-32 px-8 lg:px-24">
+        <main className="min-h-screen bg-background py-32 px-6 lg:px-24">
             <div className="max-w-3xl mx-auto">
-                <h1 className="text-4xl md:text-5xl font-serif mb-8 border-b border-gray-200 dark:border-gray-800 pb-6">
+                <h1 className="text-4xl md:text-5xl font-display font-bold mb-8 border-b border-[var(--line)] pb-6">
                     Privacy Policy
                 </h1>
 
-                <div className="space-y-8 text-gray-700 dark:text-gray-300 leading-relaxed">
+                <div className="space-y-8 text-muted leading-relaxed">
                     <section>
                         <p className="text-lg">
                             This site is for showcasing personal development projects.
@@ -20,7 +20,7 @@ export default function PrivacyPolicy() {
 
                     <section>
                         <p className="text-lg">
-                            No personal data is intentionally collected.
+                            Contact form submissions (name, email, and message) are stored securely and used only to respond to your inquiry.
                         </p>
                     </section>
 
