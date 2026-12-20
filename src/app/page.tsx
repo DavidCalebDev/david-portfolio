@@ -10,6 +10,7 @@ import ContactForm from "../components/ContactForm";
 import PricingSection from "../components/PricingSection";
 import FeedbackPopup from "../components/FeedbackPopup";
 import ProcessTimeline from "../components/ProcessTimeline";
+import AboutSection from "../components/AboutSection";
 import FaqAccordion from "../components/FaqAccordion";
 import { getProjects } from "@/actions/projects";
 import { getSiteSettings } from "@/actions/settings";
@@ -144,6 +145,7 @@ export default async function Home() {
 
             <Testimonials data={testimonials} />
             <WhyChooseMe />
+            <AboutSection about={aboutSettings} />
             <ProcessTimeline steps={processSteps} />
             <PricingSection plans={pricingPlans} />
             <FaqAccordion faqs={faqItems} />
