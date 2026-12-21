@@ -17,8 +17,8 @@ const config: Config = {
                 muted: "var(--muted)",
                 line: "var(--line)",
                 accent: {
-                    violet: "#7c5cff",
-                    cyan: "#3ad6d9",
+                    violet: "#1672fb",
+                    cyan: "#0f9d58",
                 },
             },
             fontFamily: {
@@ -26,8 +26,8 @@ const config: Config = {
                 display: ["var(--font-grotesk)", "Space Grotesk", "Inter", "sans-serif"],
             },
             backgroundImage: {
-                "accent-gradient": "linear-gradient(135deg, #7c5cff, #3ad6d9)",
-                "text-gradient": "linear-gradient(100deg, var(--foreground) 0%, #3ad6d9 55%, #7c5cff 100%)",
+                "accent-gradient": "linear-gradient(135deg, #1672fb, #4f9cff)",
+                "text-gradient": "linear-gradient(100deg, var(--foreground) 0%, #1672fb 60%, #4f9cff 100%)",
             },
             boxShadow: {
                 glow: "0 0 40px -10px rgba(124, 92, 255, 0.45)",

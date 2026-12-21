@@ -3,20 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a12;
-  --surface: #f6f5fa;
-  --surface-2: #eceaf5;
-  --muted: #5b5870;
-  --line: rgba(10, 10, 18, 0.1);
+  --background: #f7f2ec;
+  --foreground: #14161d;
+  --surface: #ffffff;
+  --surface-2: #efe9df;
+  --muted: #5c5a52;
+  --line: rgba(20, 22, 29, 0.1);
 }
 
 .dark {
-  --background: #07070c;
-  --foreground: #f3f2f7;
-  --surface: #0d0d16;
-  --surface-2: #14141f;
-  --muted: #9b98ab;
+  --background: #0b0d12;
+  --foreground: #f5f4f0;
+  --surface: #13151b;
+  --surface-2: #1a1d25;
+  --muted: #9b99a0;
   --line: rgba(255, 255, 255, 0.08);
 }
 
@@ -26,15 +26,19 @@ body {
 }
 
 ::selection {
-  background: #7c5cff;
+  background: #1672fb;
   color: #ffffff;
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.5);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--line);
+}
+
+.dark .glass {
+  background: rgba(255, 255, 255, 0.04);
 }
 
 @media (prefers-reduced-motion: reduce) {
