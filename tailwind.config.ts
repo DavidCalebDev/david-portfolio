@@ -27,7 +27,7 @@ const config: Config = {
             },
             backgroundImage: {
                 "accent-gradient": "linear-gradient(135deg, #7c5cff, #3ad6d9)",
-                "text-gradient": "linear-gradient(100deg, currentColor 40%, #3ad6d9 60%, #7c5cff 85%)",
+                "text-gradient": "linear-gradient(100deg, var(--foreground) 0%, #3ad6d9 55%, #7c5cff 100%)",
             },
             boxShadow: {
                 glow: "0 0 40px -10px rgba(124, 92, 255, 0.45)",
