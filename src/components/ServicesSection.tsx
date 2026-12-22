@@ -29,7 +29,7 @@ export default function ServicesSection() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-60px" }}
                             transition={{ duration: 0.5, delay: index * 0.07 }}
-                            className="bg-ink text-white p-8 rounded-2xl shadow-lg hover:-translate-y-1 transition-transform duration-300"
+                            className="bg-ink-card text-white p-8 rounded-2xl border border-ink-line shadow-lg hover:-translate-y-1 transition-transform duration-300"
                         >
                             <div className="w-11 h-11 bg-white text-ink rounded-full flex items-center justify-center mb-6 font-display font-bold">
                                 {index + 1}

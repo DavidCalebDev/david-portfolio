@@ -24,7 +24,7 @@ export default function FaqAccordion({ faqs }: { faqs: Faq[] }) {
 
                 <div className="space-y-4">
                     {faqs.map((faq) => (
-                        <div key={faq.id} className="bg-ink text-white rounded-xl overflow-hidden">
+                        <div key={faq.id} className="bg-ink-card text-white rounded-xl overflow-hidden border border-ink-line">
                             <button
                                 onClick={() => setOpenId(openId === faq.id ? null : faq.id)}
                                 className="w-full flex justify-between items-center p-6 text-left focus:outline-none hover:bg-white/5 transition-colors"

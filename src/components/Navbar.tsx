@@ -71,40 +71,43 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
 
             <AnimatePresence>
                 {mobileOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, x: "100%" }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: "100%" }}
-                        transition={{ type: "tween", duration: 0.3 }}
-                        className="fixed inset-0 z-50 bg-background flex flex-col px-8 py-8 md:hidden"
+                    <div
+                        className="fixed inset-0 z-50 bg-background md:hidden overflow-hidden"
                         style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 2rem)" }}
                     >
-                        <div className="flex justify-between items-center mb-14">
-                            <span className="font-display font-bold text-lg">{name}</span>
-                            <button onClick={() => setMobileOpen(false)} aria-label="Close menu" className="p-2 glass rounded-full">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                                </svg>
-                            </button>
-                        </div>
+                        <motion.div
+                            initial={{ x: "100%" }}
+                            animate={{ x: 0 }}
+                            exit={{ x: "100%" }}
+                            transition={{ type: "tween", duration: 0.3 }}
+                            className="flex flex-col px-8 py-8 h-full"
+                        >
+                            <div className="flex justify-between items-center mb-14">
+                                <span className="font-display font-bold text-lg">{name}</span>
+                                <button onClick={() => setMobileOpen(false)} aria-label="Close menu" className="p-2 glass rounded-full">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
 
-                        <div className="flex flex-col gap-6">
-                            {links.map((l, i) => (
-                                <motion.a
-                                    key={l.href}
-                                    href={linkHref(l.href)}
-                                    onClick={() => setMobileOpen(false)}
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.1 + i * 0.06 }}
-                                    className="font-display text-3xl font-semibold"
-                                >
-                                    {l.label}
-                                </motion.a>
-                            ))}
-                        </div>
-
-                    </motion.div>
+                            <div className="flex flex-col gap-6">
+                                {links.map((l, i) => (
+                                    <motion.a
+                                        key={l.href}
+                                        href={linkHref(l.href)}
+                                        onClick={() => setMobileOpen(false)}
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: 0.1 + i * 0.06 }}
+                                        className="font-display text-3xl font-semibold"
+                                    >
+                                        {l.label}
+                                    </motion.a>
+                                ))}
+                            </div>
+                        </motion.div>
+                    </div>
                 )}
             </AnimatePresence>
         </header>

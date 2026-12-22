@@ -107,7 +107,7 @@ export default function AboutSection({ about }: { about: AboutProps }) {
                         {allSkills.map((skill) => (
                             <span
                                 key={skill}
-                                className="bg-ink text-white pl-2 pr-4 py-2 rounded-full text-sm font-display font-medium flex items-center gap-2 hover:-translate-y-0.5 transition-transform duration-200 cursor-default"
+                                className="bg-ink-card text-white pl-2 pr-4 py-2 rounded-full text-sm font-display font-medium flex items-center gap-2 border border-ink-line hover:-translate-y-0.5 transition-transform duration-200 cursor-default"
                             >
                                 {icons[skill]}
                                 {skill}
