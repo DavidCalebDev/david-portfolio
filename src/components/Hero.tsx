@@ -136,14 +136,14 @@ export default function Hero({ settings, aboutSettings }: { settings: SettingsPr
                     transition={{ duration: 1, delay: 0.2 }}
                     className="flex-shrink-0"
                 >
-                    <div className="relative w-64 h-80 md:w-80 md:h-[26rem] rounded-3xl overflow-hidden glass shadow-glow">
+                    <div className="relative w-56 h-72 sm:w-64 sm:h-80 md:w-80 md:h-[26rem] lg:w-96 lg:h-[30rem] rounded-3xl overflow-hidden glass shadow-glow">
                         <Image
                             src={settings.profileImage}
                             alt={`${settings.name} - Profile`}
                             fill
-                            className="object-cover"
+                            className="object-cover object-top"
                             priority
-                            sizes="(max-width: 768px) 256px, 320px"
+                            sizes="(max-width: 640px) 224px, (max-width: 1024px) 320px, 384px"
                         />
                     </div>
                 </motion.div>
