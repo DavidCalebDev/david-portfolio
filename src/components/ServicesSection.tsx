@@ -16,9 +16,9 @@ export default function ServicesSection() {
     return (
         <section className="bg-background py-24 px-6 lg:px-24">
             <div className="max-w-6xl mx-auto">
-                <div className="mb-16 text-center">
-                    <p className="text-muted font-display tracking-widest uppercase text-sm mb-2">My Services</p>
-                    <h2 className="text-3xl md:text-5xl font-display font-bold">What I Can Do For You</h2>
+                <div className="mb-16">
+                    <p className="text-muted font-sans font-semibold tracking-widest uppercase text-sm mb-2">My Services</p>
+                    <h2 className="text-3xl md:text-5xl font-serif font-semibold">What I Can Do For You</h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -29,13 +29,13 @@ export default function ServicesSection() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-60px" }}
                             transition={{ duration: 0.5, delay: index * 0.07 }}
-                            className="glass p-8 rounded-2xl hover:border-accent-violet hover:-translate-y-1 transition-all duration-300"
+                            className="bg-ink text-white p-8 rounded-2xl shadow-lg hover:-translate-y-1 transition-transform duration-300"
                         >
-                            <div className="w-11 h-11 bg-accent-gradient text-background rounded-xl flex items-center justify-center mb-6 font-display font-bold">
-                                {String(index + 1).padStart(2, "0")}
+                            <div className="w-11 h-11 bg-white text-ink rounded-full flex items-center justify-center mb-6 font-display font-bold">
+                                {index + 1}
                             </div>
                             <h3 className="font-display font-semibold text-lg mb-3">{service.title}</h3>
-                            <p className="text-muted leading-relaxed text-sm">{service.desc}</p>
+                            <p className="text-white/70 leading-relaxed text-sm">{service.desc}</p>
                         </motion.div>
                     ))}
                 </div>

@@ -20,7 +20,7 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
             <div className="max-w-6xl mx-auto">
                 <div className="text-center mb-16">
                     <p className="text-muted font-display tracking-widest uppercase text-sm mb-2">Client Reviews</p>
-                    <h2 className="text-3xl md:text-5xl font-display font-bold">What Clients Say</h2>
+                    <h2 className="text-3xl md:text-5xl font-serif font-semibold">What Clients Say</h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

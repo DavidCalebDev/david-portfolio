@@ -20,10 +20,16 @@ const config: Config = {
                     violet: "#1672fb",
                     cyan: "#0f9d58",
                 },
+                ink: {
+                    DEFAULT: "#0b0d12",
+                    card: "#171b24",
+                    line: "rgba(255,255,255,0.08)",
+                },
             },
             fontFamily: {
                 sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
                 display: ["var(--font-grotesk)", "Space Grotesk", "Inter", "sans-serif"],
+                serif: ["var(--font-serif)", "Georgia", "serif"],
             },
             backgroundImage: {
                 "accent-gradient": "linear-gradient(135deg, #1672fb, #4f9cff)",

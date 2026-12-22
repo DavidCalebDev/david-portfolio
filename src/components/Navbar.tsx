@@ -40,9 +40,11 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
             style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
         >
             <nav className="flex items-center justify-between px-6 lg:px-24 py-4 max-w-7xl mx-auto">
-                <Link href="/" className="font-display font-bold text-lg tracking-tight">
-                    {name.split(" ").map((w) => w[0]).join("")}
-                    <span className="hidden sm:inline"> {name}</span>
+                <Link href="/" className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-xl bg-accent-gradient flex items-center justify-center text-white font-display font-bold text-sm shadow-glow flex-shrink-0">
+                        {name.split(" ").map((w) => w[0]).join("")}
+                    </span>
+                    <span className="hidden sm:inline font-display font-bold text-lg tracking-tight">{name}</span>
                 </Link>
 
                 <div className="hidden md:flex items-center gap-8">
@@ -53,19 +55,18 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
                     ))}
                 </div>
 
-                <div className="hidden md:flex items-center gap-3">
+                <div className="flex items-center gap-3">
                     <ThemeToggle />
+                    <button
+                        onClick={() => setMobileOpen(true)}
+                        className="md:hidden p-2 glass rounded-full"
+                        aria-label="Open menu"
+                    >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                    </button>
                 </div>
-
-                <button
-                    onClick={() => setMobileOpen(true)}
-                    className="md:hidden p-2 glass rounded-full"
-                    aria-label="Open menu"
-                >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                    </svg>
-                </button>
             </nav>
 
             <AnimatePresence>
@@ -103,10 +104,6 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
                             ))}
                         </div>
 
-                        <div className="mt-auto flex items-center justify-between">
-                            <span className="text-sm text-muted">Theme</span>
-                            <ThemeToggle />
-                        </div>
                     </motion.div>
                 )}
             </AnimatePresence>

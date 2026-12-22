@@ -51,7 +51,7 @@ export default function Hero({ settings, aboutSettings }: { settings: SettingsPr
                         Available for new projects
                     </div>
 
-                    <h1 className="font-display font-bold text-5xl md:text-7xl tracking-tight leading-[1.02] flex flex-wrap gap-x-[0.22em] gap-y-1">
+                    <h1 className="font-serif font-semibold text-5xl md:text-7xl tracking-tight leading-[1.08] flex flex-wrap gap-x-[0.22em] gap-y-1">
                         {settings.name.split(" ").map((word, idx) => (
                             <span key={idx} className="overflow-hidden inline-flex pb-2">
                                 <motion.span
