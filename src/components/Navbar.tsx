@@ -26,11 +26,6 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    useEffect(() => {
-        document.body.style.overflow = mobileOpen ? "hidden" : "";
-        return () => { document.body.style.overflow = ""; };
-    }, [mobileOpen]);
-
     const linkHref = (href: string) => (isHome ? href : `/${href}`);
 
     return (
