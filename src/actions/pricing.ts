@@ -12,10 +12,31 @@ async function requireAdmin() {
     }
 }
 
+const DEFAULT_FEATURES: Record<string, string[]> = {
+    basic: ["Single-page landing page", "Fast delivery (24–72 hrs)", "Mobile responsive", "Basic SEO optimization"],
+    pro: ["Multi-page business website", "Custom UI design", "Speed optimization", "Contact form integration"],
+    premium: ["Full custom web solution", "Advanced features & animations", "CMS integration", "SEO optimization"],
+    ultra: ["Full-scale custom platform", "E-commerce ready", "Priority support", "Ongoing maintenance"],
+};
+
 export async function getPricingPlans() {
     let plans = await prisma.pricingPlan.findMany({
         orderBy: { order: 'asc' }
     });
+
+    // Self-heal: any existing plan with no features gets sensible defaults, persisted once.
+    for (const plan of plans) {
+        if (!plan.features || plan.features.length === 0) {
+            const defaults = DEFAULT_FEATURES[plan.name.trim().toLowerCase()];
+            if (defaults) {
+                await prisma.pricingPlan.update({
+                    where: { id: plan.id },
+                    data: { features: defaults },
+                });
+                plan.features = defaults;
+            }
+        }
+    }
 
     if (!plans || plans.length === 0) {
         await prisma.pricingPlan.createMany({
