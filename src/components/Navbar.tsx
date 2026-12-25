@@ -36,10 +36,7 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
         >
             <nav className="flex items-center justify-between px-6 lg:px-24 py-4 max-w-7xl mx-auto">
                 <Link href="/" className="flex items-center gap-2.5">
-                    <span className="w-9 h-9 rounded-xl bg-accent-gradient flex items-center justify-center text-white font-display font-bold text-sm shadow-glow flex-shrink-0">
-                        {name.split(" ").map((w) => w[0]).join("")}
-                    </span>
-                    <span className="hidden sm:inline font-display font-bold text-lg tracking-tight">{name}</span>
+                    <span className="font-display font-bold text-lg tracking-tight">{name}</span>
                 </Link>
 
                 <div className="hidden md:flex items-center gap-8">

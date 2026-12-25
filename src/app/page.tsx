@@ -156,8 +156,7 @@ export default async function Home() {
             <footer className="bg-ink text-white px-6 lg:px-24 py-14">
                 <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-10 pb-10 border-b border-ink-line">
                     <div>
-                        <div className="flex items-center gap-2 font-display font-bold text-xl mb-2">
-                            <span className="w-9 h-9 rounded-lg bg-accent-gradient flex items-center justify-center text-sm">DC</span>
+                        <div className="font-display font-bold text-xl mb-2">
                             David Caleb
                         </div>
                         <p className="text-white/50 text-sm">Build. Design. Innovate.</p>
@@ -183,19 +182,15 @@ export default async function Home() {
                             {
                                 label: "YouTube", href: "https://youtube.com/@davidcaleb",
                                 icon: (
-                                    <>
-                                        <rect x={2} y={5.5} width={20} height={13} rx={4} fill="none" stroke="currentColor" strokeWidth={1.6} />
-                                        <path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor" />
-                                    </>
+                                    <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 10.7l-5 3a.6.6 0 01-.9-.5V8.8a.6.6 0 01.9-.5l5 3a.6.6 0 010 1z" fill="currentColor" />
                                 ),
                             },
                             {
                                 label: "TikTok", href: "https://tiktok.com/@davidcaleb",
                                 icon: (
                                     <>
-                                        <circle cx={9.5} cy={16} r={3.3} fill="none" stroke="currentColor" strokeWidth={1.6} />
-                                        <path d="M12.8 3v12.6" stroke="currentColor" strokeWidth={1.6} fill="none" strokeLinecap="round" />
-                                        <path d="M12.8 3c.3 2.6 2.3 4.6 4.9 4.9" stroke="currentColor" strokeWidth={1.6} fill="none" strokeLinecap="round" />
+                                        <circle cx={9.3} cy={15.2} r={3.4} fill="currentColor" />
+                                        <path d="M12.6 3.5h2.6c.2 1.9 1.5 3.4 3.3 3.8v2.6c-1.4-.1-2.7-.6-3.8-1.4v6.7c0 3-2.4 5.4-5.4 5.4a4.6 4.6 0 01-1.1-9.1v2.7a1.9 1.9 0 102.4 1.9V3.5z" fill="currentColor" />
                                     </>
                                 ),
                             },
@@ -209,15 +204,15 @@ export default async function Home() {
                                 label: "Instagram", href: "https://instagram.com/davidcaleb",
                                 icon: (
                                     <>
-                                        <rect x={2.5} y={2.5} width={19} height={19} rx={5.5} fill="none" stroke="currentColor" strokeWidth={1.6} />
-                                        <circle cx={12} cy={12} r={4.3} fill="none" stroke="currentColor" strokeWidth={1.6} />
-                                        <circle cx={17.2} cy={6.8} r={1.1} fill="currentColor" />
+                                        <rect x={2.2} y={2.2} width={19.6} height={19.6} rx={5.5} fill="none" stroke="currentColor" strokeWidth={2.1} />
+                                        <circle cx={12} cy={12} r={4.4} fill="none" stroke="currentColor" strokeWidth={2.1} />
+                                        <circle cx={17.3} cy={6.7} r={1.3} fill="currentColor" />
                                     </>
                                 ),
                             },
                         ].map((social) => (
                             <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/15 transition-colors">
-                                <svg className="w-4 h-4" viewBox="0 0 24 24">
+                                <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24">
                                     {social.icon}
                                 </svg>
                             </a>
