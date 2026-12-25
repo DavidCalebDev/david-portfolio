@@ -1,14 +1,22 @@
 "use client";
 
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 
 export default function FloatingWhatsApp({ phoneNumber }: { phoneNumber: string }) {
-    if (!phoneNumber) return null;
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    if (!phoneNumber || !mounted) return null;
 
     // Remove any + or spaces to format cleanly for WhatsApp API
     const formattedNumber = phoneNumber.replace(/[^a-zA-Z0-9]/g, "");
 
-    return (
+    return createPortal(
         <motion.a
             href={`https://wa.me/${formattedNumber}`}
             target="_blank"
@@ -35,6 +43,7 @@ export default function FloatingWhatsApp({ phoneNumber }: { phoneNumber: string 
             <div className="absolute right-20 bg-gray-900 border border-gray-700 text-white text-sm py-2 px-4 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg">
                 Message me on WhatsApp
             </div>
-        </motion.a>
+        </motion.a>,
+        document.body
     );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useTransition, useRef } from "react";
+import { useState, useTransition, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { submitFeedback } from "@/actions/testimonials";
 
@@ -10,9 +11,16 @@ export default function FeedbackPopup() {
     const [rating, setRating] = useState(5.0);
     const [isPending, startTransition] = useTransition();
     const constraintsRef = useRef(null);
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    if (!mounted) return null;
 
     if (isSubmitted) {
-        return (
+        return createPortal(
             <>
                 <div ref={constraintsRef} className="fixed inset-0 z-[49] pointer-events-none" />
                 <motion.div
@@ -28,11 +36,12 @@ export default function FeedbackPopup() {
                     <div className="font-medium">Thanks for your feedback!</div>
                     <button onClick={() => setIsSubmitted(false)} className="ml-4 opacity-70 hover:opacity-100">×</button>
                 </motion.div>
-            </>
+            </>,
+            document.body
         );
     }
 
-    return (
+    return createPortal(
         <>
             <div ref={constraintsRef} className="fixed inset-0 z-[49] pointer-events-none" />
             <motion.div
@@ -119,6 +128,7 @@ export default function FeedbackPopup() {
                     </div>
                 )}
             </motion.div>
-        </>
+        </>,
+        document.body
     );
 }

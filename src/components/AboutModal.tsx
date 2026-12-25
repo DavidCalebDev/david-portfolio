@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
 type AboutProps = {
@@ -10,20 +11,14 @@ type AboutProps = {
 
 export default function AboutModal({ about }: { about: AboutProps }) {
     const [isOpen, setIsOpen] = useState(false);
+    const [mounted, setMounted] = useState(false);
 
-    return (
-        <>
-            <button
-                onClick={() => setIsOpen(true)}
-                className="inline-flex items-center gap-2 glass px-8 py-4 rounded-xl font-display font-semibold hover:border-accent-violet transition-colors"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-                <span>About Me</span>
-            </button>
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
-            <AnimatePresence>
+    const modalContent = (
+        <AnimatePresence>
                 {isOpen && (
                     <motion.div
                         initial={{ opacity: 0 }}
@@ -77,7 +72,22 @@ export default function AboutModal({ about }: { about: AboutProps }) {
                         </motion.div>
                     </motion.div>
                 )}
-            </AnimatePresence>
+        </AnimatePresence>
+    );
+
+    return (
+        <>
+            <button
+                onClick={() => setIsOpen(true)}
+                className="inline-flex items-center gap-2 glass px-8 py-4 rounded-xl font-display font-semibold hover:border-accent-violet transition-colors"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <span>About Me</span>
+            </button>
+
+            {mounted && createPortal(modalContent, document.body)}
         </>
     );
 }
