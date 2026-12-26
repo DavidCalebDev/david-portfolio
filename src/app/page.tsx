@@ -1,3 +1,4 @@
+import Logo from "../components/Logo";
 import Hero from "../components/Hero";
 import ProjectsGrid from "../components/ProjectsGrid";
 import ServicesSection from "../components/ServicesSection";
@@ -156,7 +157,8 @@ export default async function Home() {
             <footer className="bg-ink text-white px-6 lg:px-24 py-14">
                 <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-10 pb-10 border-b border-ink-line">
                     <div>
-                        <div className="font-display font-bold text-xl mb-2">
+                        <div className="flex items-center gap-3 font-display font-bold text-xl mb-2">
+                            <Logo className="h-8 w-auto" />
                             David Caleb
                         </div>
                         <p className="text-white/50 text-sm">Build. Design. Innovate.</p>
@@ -188,10 +190,7 @@ export default async function Home() {
                             {
                                 label: "YouTube", href: "https://www.youtube.com/@DavidCaleb-l8u",
                                 icon: (
-                                    <>
-                                        <rect x={2} y={5.5} width={20} height={13} rx={4} fill="none" stroke="currentColor" strokeWidth={1.6} />
-                                        <path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor" />
-                                    </>
+                                    <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 10.7l-5 3a.6.6 0 01-.9-.5V8.8a.6.6 0 01.9-.5l5 3a.6.6 0 010 1z" fill="currentColor" />
                                 ),
                             },
                             {
@@ -206,8 +205,8 @@ export default async function Home() {
                                 label: "TikTok", href: "https://www.tiktok.com/@davidcaleb396",
                                 icon: (
                                     <>
-                                        <circle cx={9.5} cy={16} r={3.3} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
-                                        <path d="M12.8 16V3c.3 2.6 2.3 4.6 4.9 4.9" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
+                                        <circle cx={9.3} cy={15.2} r={3.4} fill="currentColor" />
+                                        <path d="M12.6 3.5h2.6c.2 1.9 1.5 3.4 3.3 3.8v2.6c-1.4-.1-2.7-.6-3.8-1.4v6.7c0 3-2.4 5.4-5.4 5.4a4.6 4.6 0 01-1.1-9.1v2.7a1.9 1.9 0 102.4 1.9V3.5z" fill="currentColor" />
                                     </>
                                 ),
                             },
@@ -215,9 +214,9 @@ export default async function Home() {
                                 label: "Instagram", href: "https://www.instagram.com/davidcaleb194",
                                 icon: (
                                     <>
-                                        <rect x={2.5} y={2.5} width={19} height={19} rx={5.5} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
-                                        <circle cx={12} cy={12} r={4.3} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
-                                        <circle cx={17.2} cy={6.8} r={1.1} fill="currentColor" />
+                                        <rect x={2.2} y={2.2} width={19.6} height={19.6} rx={5.5} fill="none" stroke="currentColor" strokeWidth={2.1} />
+                                        <circle cx={12} cy={12} r={4.4} fill="none" stroke="currentColor" strokeWidth={2.1} />
+                                        <circle cx={17.3} cy={6.7} r={1.3} fill="currentColor" />
                                     </>
                                 ),
                             },

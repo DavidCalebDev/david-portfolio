@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
+import Logo from "./Logo";
 
 const links = [
     { label: "Home", href: "#home" },
@@ -36,6 +37,7 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
         >
             <nav className="flex items-center justify-between px-6 lg:px-24 py-4 max-w-7xl mx-auto">
                 <Link href="/" className="flex items-center gap-2.5">
+                    <Logo />
                     <span className="font-display font-bold text-lg tracking-tight">{name}</span>
                 </Link>
 
