@@ -186,6 +186,15 @@ export default async function Home() {
                                 ),
                             },
                             {
+                                label: "YouTube", href: "https://www.youtube.com/@DavidCaleb-l8u",
+                                icon: (
+                                    <>
+                                        <rect x={2} y={5.5} width={20} height={13} rx={4} fill="none" stroke="currentColor" strokeWidth={1.6} />
+                                        <path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor" />
+                                    </>
+                                ),
+                            },
+                            {
                                 label: "X", href: "https://x.com/DavidCaleb46216",
                                 icon: (
                                     <>
