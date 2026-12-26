@@ -32,7 +32,7 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
     return (
         <>
         <header
-            className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${scrolled ? "glass" : "bg-transparent"
+            className={`print:hidden fixed top-0 inset-x-0 z-40 transition-all duration-300 ${scrolled ? "glass" : "bg-transparent"
                 }`}
             style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
         >

@@ -23,7 +23,7 @@ export default async function ResumePage() {
 
     return (
         <main className="min-h-screen bg-background pb-24 print:bg-white print:text-black print:p-0 print:m-0">
-            <nav className="p-6 md:p-12 mb-8 print:hidden">
+            <nav className="px-6 md:px-12 pt-24 md:pt-28 mb-8 print:hidden">
                 <Link href="/" className="text-muted hover:text-foreground transition-colors font-medium">
                     &larr; Back to Portfolio
                 </Link>
