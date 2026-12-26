@@ -171,7 +171,7 @@ export default async function Home() {
                         <a href="#contact" className="hover:text-white transition-colors">Contact</a>
                     </nav>
 
-                    <div className="flex gap-4">
+                    <div className="flex flex-wrap gap-3">
                         {[
                             {
                                 label: "GitHub", href: "https://github.com/DavidCalebDev",
@@ -183,6 +183,42 @@ export default async function Home() {
                                 label: "LinkedIn", href: "https://www.linkedin.com/in/david-caleb-2b0185408",
                                 icon: (
                                     <path d="M4 3a2 2 0 100 4 2 2 0 000-4zM2.5 9h3v12h-3zM9 9h3v1.7c.6-1 1.8-2 3.6-2 3 0 3.9 1.9 3.9 4.8V21h-3v-6.6c0-1.6-.3-2.8-1.9-2.8-1.8 0-2.6 1.2-2.6 3.1V21H9z" fill="currentColor" />
+                                ),
+                            },
+                            {
+                                label: "X", href: "https://x.com/DavidCaleb46216",
+                                icon: (
+                                    <>
+                                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor" />
+                                    </>
+                                ),
+                            },
+                            {
+                                label: "TikTok", href: "https://www.tiktok.com/@davidcaleb396",
+                                icon: (
+                                    <>
+                                        <circle cx={9.5} cy={16} r={3.3} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
+                                        <path d="M12.8 16V3c.3 2.6 2.3 4.6 4.9 4.9" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
+                                    </>
+                                ),
+                            },
+                            {
+                                label: "Instagram", href: "https://www.instagram.com/davidcaleb194",
+                                icon: (
+                                    <>
+                                        <rect x={2.5} y={2.5} width={19} height={19} rx={5.5} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
+                                        <circle cx={12} cy={12} r={4.3} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
+                                        <circle cx={17.2} cy={6.8} r={1.1} fill="currentColor" />
+                                    </>
+                                ),
+                            },
+                            {
+                                label: "Pinterest", href: "https://pin.it/5GJfQcq3g",
+                                icon: (
+                                    <>
+                                        <circle cx={12} cy={12} r={10} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
+                                        <path d="M8.8 13.5C7 10 9 7 12.3 7c2.7 0 4.3 1.8 4.3 4 0 2.5-1.5 4.3-3.400 4.3-1 0-1.800-.6-1.900-1.4M12.300 10.500L9.300 21" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
+                                    </>
                                 ),
                             },
                         ].map((social) => (
