@@ -24,7 +24,7 @@ export default function AboutModal({ about }: { about: AboutProps }) {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+                        className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
                         onClick={() => setIsOpen(false)}
                     >
                         <motion.div
@@ -32,7 +32,7 @@ export default function AboutModal({ about }: { about: AboutProps }) {
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
                             onClick={(e) => e.stopPropagation()}
-                            className="glass rounded-2xl p-8 max-w-2xl w-full relative shadow-glow overflow-y-auto max-h-[90vh] bg-surface"
+                            className="bg-surface text-foreground border border-[var(--line)] rounded-2xl p-8 max-w-2xl w-full relative shadow-glow overflow-y-auto max-h-[90vh]"
                         >
                             <button
                                 onClick={() => setIsOpen(false)}
