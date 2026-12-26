@@ -97,6 +97,7 @@ export default function AboutSection({ about }: { about: AboutProps }) {
         <section id="about" className="py-24 px-6 lg:px-24 bg-background">
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
                 <motion.div
+                    id="skills"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}

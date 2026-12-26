@@ -1,4 +1,5 @@
 import Logo from "../components/Logo";
+import FooterMenu from "../components/FooterMenu";
 import Hero from "../components/Hero";
 import ProjectsGrid from "../components/ProjectsGrid";
 import ServicesSection from "../components/ServicesSection";
@@ -164,7 +165,9 @@ export default async function Home() {
                         <p className="text-white/50 text-sm">Build. Design. Innovate.</p>
                     </div>
 
-                    <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/70">
+                    <FooterMenu email={settings.contactEmail} whatsapp={settings.whatsappNumber} />
+
+                    <nav className="hidden md:flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/70">
                         <a href="#home" className="hover:text-white transition-colors">Home</a>
                         <a href="#about" className="hover:text-white transition-colors">About</a>
                         <a href="#work" className="hover:text-white transition-colors">Projects</a>
@@ -239,11 +242,11 @@ export default async function Home() {
                     </div>
                 </div>
 
-                <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3 pt-6 text-sm text-white/50">
+                <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pt-6 text-sm text-white/50">
                     <p>&copy; {new Date().getFullYear()} David Caleb. All rights reserved.</p>
-                    <div className="flex items-center gap-4">
+                    <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
                         <a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a>
-                        <span>&bull;</span>
+                        <span className="hidden md:inline">&bull;</span>
                         <p>Powered by <a href="https://fixhubtech.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors font-semibold">FixHub Technology</a></p>
                     </div>
                 </div>
