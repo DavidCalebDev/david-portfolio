@@ -47,6 +47,7 @@ model SiteSettings {
   statDedication String   @default("100%")
   statDedicationLabel String @default("Dedication")
   createdAt      DateTime? @default(now())
+  photoVersion   Int      @default(0)
 }
 
 model Inquiry {

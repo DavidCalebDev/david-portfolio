@@ -39,6 +39,14 @@ export async function getSiteSettings() {
         settings = await prisma.siteSettings.update({ where: { id: settings.id }, data: fix });
     }
 
+    // One-time swap to the new headshot. Later uploads from admin are left alone.
+    if ((settings.photoVersion ?? 0) < 1) {
+        settings = await prisma.siteSettings.update({
+            where: { id: settings.id },
+            data: { profileImage: "/images/david-caleb.jpg", photoVersion: 1 },
+        });
+    }
+
     return settings;
 }
 
