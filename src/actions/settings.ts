@@ -17,8 +17,8 @@ export async function getSiteSettings() {
                 showWhatsApp: true,
                 showRateService: true,
                 contactEmail: "david.caleb.vl@gmail.com",
-                githubUrl: "https://github.com/davidcaleb",
-                linkedinUrl: "https://linkedin.com/in/davidcaleb",
+                githubUrl: "https://github.com/DavidCalebDev",
+                linkedinUrl: "https://www.linkedin.com/in/david-caleb-2b0185408",
                 statYears: "3+",
                 statYearsLabel: "Years Experience",
                 statProjects: "20+",
@@ -29,6 +29,14 @@ export async function getSiteSettings() {
                 statDedicationLabel: "Dedication"
             }
         });
+    }
+
+    // Replace the old guessed profile links already saved in the database.
+    const fix: { githubUrl?: string; linkedinUrl?: string } = {};
+    if (/github\.com\/davidcaleb\/?$/i.test(settings.githubUrl ?? "")) fix.githubUrl = "https://github.com/DavidCalebDev";
+    if (/linkedin\.com\/in\/davidcaleb\/?$/i.test(settings.linkedinUrl ?? "")) fix.linkedinUrl = "https://www.linkedin.com/in/david-caleb-2b0185408";
+    if (fix.githubUrl || fix.linkedinUrl) {
+        settings = await prisma.siteSettings.update({ where: { id: settings.id }, data: fix });
     }
 
     return settings;
