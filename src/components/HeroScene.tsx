@@ -73,9 +73,21 @@ function ParticleField() {
 export default function HeroScene() {
     const [mounted, setMounted] = useState(false);
     const [supportsWebGL, setSupportsWebGL] = useState(true);
+    const [visible, setVisible] = useState(true);
+    const [phone, setPhone] = useState(false);
+    const box = useRef<HTMLDivElement>(null);
+
+    // Draw only while the hero is on screen.
+    useEffect(() => {
+        if (!box.current) return;
+        const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+        observer.observe(box.current);
+        return () => observer.disconnect();
+    }, [mounted, supportsWebGL]);
 
     useEffect(() => {
         setMounted(true);
+        setPhone(window.matchMedia("(max-width: 767px)").matches);
         try {
             const canvas = document.createElement("canvas");
             const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
@@ -98,8 +110,8 @@ export default function HeroScene() {
     }
 
     return (
-        <div className="absolute inset-0 pointer-events-none">
-            <Canvas camera={{ position: [0, 0, 7], fov: 45 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
+        <div ref={box} className="absolute inset-0 pointer-events-none">
+            <Canvas frameloop={visible ? "always" : "never"} camera={{ position: [0, 0, 7], fov: 45 }} dpr={phone ? 1 : [1, 1.5]} gl={{ antialias: !phone, alpha: true, powerPreference: "low-power" }}>
                 <WireframeCluster />
                 <ParticleField />
             </Canvas>

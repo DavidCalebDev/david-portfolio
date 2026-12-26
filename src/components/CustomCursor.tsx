@@ -7,6 +7,7 @@ export default function CustomCursor() {
     const [isHovering, setIsHovering] = useState(false);
 
     useEffect(() => {
+        if (!window.matchMedia("(pointer: fine)").matches) return; // no cursor on touch screens
         const mouseMove = (e: MouseEvent) => {
             setMousePosition({
                 x: e.clientX,
