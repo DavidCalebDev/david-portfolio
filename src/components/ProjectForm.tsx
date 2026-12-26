@@ -70,98 +70,98 @@ export default function ProjectForm({ mode = "create", projectId, initialData }:
     }
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl bg-black p-8 rounded-lg border border-gray-800">
+        <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl bg-surface p-8 rounded-lg border border-[var(--line)]">
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Project Title</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Project Title</label>
                 <input
                     name="title"
                     required
                     defaultValue={initialData?.title || ""}
                     onChange={handleTitleChange}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground focus:border-accent-violet focus:outline-none transition"
                     placeholder="Awesome Branding"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Slug (URL) — auto-generated from title</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Slug (URL) — auto-generated from title</label>
                 <input
                     name="slug"
                     required
                     value={slug}
                     onChange={(e) => setSlug(e.target.value)}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground focus:border-accent-violet focus:outline-none transition"
                     placeholder="awesome-branding"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Client</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Client</label>
                 <input
                     name="client"
                     defaultValue={initialData?.client || ""}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground focus:border-accent-violet focus:outline-none transition"
                     placeholder="Acme Corp"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Categories (comma separated)</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Categories (comma separated)</label>
                 <input
                     name="categories"
                     defaultValue={initialData?.categories?.join(", ") || ""}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground focus:border-accent-violet focus:outline-none transition"
                     placeholder="UI/UX Design, Brand Identity, Web Development, Marketing Graphics"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Technologies (comma separated)</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Technologies (comma separated)</label>
                 <input
                     name="technologies"
                     defaultValue={initialData?.technologies?.join(", ") || ""}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground focus:border-accent-violet focus:outline-none transition"
                     placeholder="Next.js, Tailwind CSS, Prisma"
                 />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Live URL</label>
+                    <label className="block text-sm font-medium text-foreground mb-2">Live URL</label>
                     <input
                         name="liveUrl"
                         type="url"
                         defaultValue={initialData?.liveUrl || ""}
-                        className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
+                        className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground focus:border-accent-violet focus:outline-none transition"
                         placeholder="https://client-site.com"
                     />
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">GitHub URL</label>
+                    <label className="block text-sm font-medium text-foreground mb-2">GitHub URL</label>
                     <input
                         name="githubUrl"
                         type="url"
                         defaultValue={initialData?.githubUrl || ""}
-                        className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
+                        className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground focus:border-accent-violet focus:outline-none transition"
                         placeholder="https://github.com/you/repo"
                     />
                 </div>
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Description</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Description</label>
                 <textarea
                     name="description"
                     required
                     rows={6}
                     defaultValue={initialData?.description || ""}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground focus:border-accent-violet focus:outline-none transition"
                     placeholder="Describe the design problem and your solution..."
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Upload Images</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Upload Images</label>
                 <CldUploadWidget
                     uploadPreset={process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || "ml_default"}
                     onSuccess={(result) => {
@@ -173,7 +173,7 @@ export default function ProjectForm({ mode = "create", projectId, initialData }:
                     }}
                 >
                     {({ open }) => (
-                        <button type="button" onClick={() => open()} className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition">
+                        <button type="button" onClick={() => open()} className="bg-[var(--surface-2)] text-foreground px-4 py-2 rounded hover:opacity-80 transition">
                             Upload via Cloudinary
                         </button>
                     )}
@@ -181,12 +181,12 @@ export default function ProjectForm({ mode = "create", projectId, initialData }:
 
                 {galleryUrls.length > 0 && (
                     <div className="mt-4">
-                        <p className="text-xs text-gray-500 mb-2">Click an image to set it as the thumbnail (highlighted in green)</p>
+                        <p className="text-xs text-muted mb-2">Click an image to set it as the thumbnail (highlighted in green)</p>
                         <div className="flex gap-2 flex-wrap">
                             {galleryUrls.map((url, i) => (
                                 <div
                                     key={i}
-                                    className={`relative group cursor-pointer rounded border-2 ${url === thumbnailUrl ? "border-green-500" : "border-gray-700"}`}
+                                    className={`relative group cursor-pointer rounded border-2 ${url === thumbnailUrl ? "border-green-500" : "border-[var(--line)]"}`}
                                     onClick={() => selectThumbnail(url)}
                                 >
                                     <img src={url} alt="upload" className="w-24 h-24 object-cover rounded" />
@@ -210,22 +210,22 @@ export default function ProjectForm({ mode = "create", projectId, initialData }:
             </div>
 
             <div className="flex space-x-8">
-                <label className="flex items-center space-x-2 text-sm text-gray-300">
+                <label className="flex items-center space-x-2 text-sm text-foreground">
                     <input
                         type="checkbox"
                         name="isPublished"
                         defaultChecked={initialData?.isPublished ?? true}
-                        className="w-4 h-4 text-green-500 focus:ring-green-500 bg-gray-900 border-gray-700 rounded"
+                        className="w-4 h-4 text-green-500 focus:ring-green-500 bg-[var(--surface-2)] border-[var(--line)] rounded"
                     />
                     <span>Publish (Live to Public)</span>
                 </label>
 
-                <label className="flex items-center space-x-2 text-sm text-gray-300">
+                <label className="flex items-center space-x-2 text-sm text-foreground">
                     <input
                         type="checkbox"
                         name="isFeatured"
                         defaultChecked={initialData?.isFeatured ?? false}
-                        className="w-4 h-4 text-yellow-500 focus:ring-yellow-500 bg-gray-900 border-gray-700 rounded"
+                        className="w-4 h-4 text-yellow-600 focus:ring-yellow-500 bg-[var(--surface-2)] border-[var(--line)] rounded"
                     />
                     <span>Featured (Pin to Top)</span>
                 </label>
@@ -234,7 +234,7 @@ export default function ProjectForm({ mode = "create", projectId, initialData }:
             <button
                 type="submit"
                 disabled={isPending}
-                className="w-full bg-white text-black font-bold py-3 rounded mt-6 hover:bg-gray-200 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-accent-violet text-white font-bold py-3 rounded mt-6 hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 {isPending ? "Saving..." : mode === "edit" ? "Update Project" : "Save Project"}
             </button>

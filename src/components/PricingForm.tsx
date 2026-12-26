@@ -34,75 +34,75 @@ export default function PricingForm({ mode = "create", planId, initialData }: Pr
     }
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl bg-black p-8 rounded-lg border border-gray-800">
+        <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl bg-surface p-8 rounded-lg border border-[var(--line)]">
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Plan Name (e.g., Basic, Pro, Ultra)</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Plan Name (e.g., Basic, Pro, Ultra)</label>
                 <input
                     name="name"
                     required
                     defaultValue={initialData?.name}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-3 text-foreground focus:border-accent-violet focus:outline-none transition"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Price Value (e.g., $80)</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Price Value (e.g., $80)</label>
                 <input
                     name="price"
                     required
                     defaultValue={initialData?.price}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-3 text-foreground focus:border-accent-violet focus:outline-none transition"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Short Description</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Short Description</label>
                 <input
                     name="description"
                     defaultValue={initialData?.description || ""}
                     placeholder="Single-page landing page"
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-3 text-foreground focus:border-accent-violet focus:outline-none transition"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Features (one per line)</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Features (one per line)</label>
                 <textarea
                     name="features"
                     rows={4}
                     defaultValue={initialData?.features?.join("\n") || ""}
                     placeholder={"Fast delivery\nMobile responsive\nBasic SEO"}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-3 text-foreground focus:border-accent-violet focus:outline-none transition"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Button Label</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Button Label</label>
                 <input
                     name="ctaLabel"
                     defaultValue={initialData?.ctaLabel || "Get Started"}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-3 text-foreground focus:border-accent-violet focus:outline-none transition"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Display Order (1 = First, 2 = Second)</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Display Order (1 = First, 2 = Second)</label>
                 <input
                     name="order"
                     type="number"
                     step="1"
                     required
                     defaultValue={initialData?.order || 0}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:border-white focus:outline-none transition"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-3 text-foreground focus:border-accent-violet focus:outline-none transition"
                 />
             </div>
 
-            <label className="flex items-center space-x-2 text-sm text-gray-300">
+            <label className="flex items-center space-x-2 text-sm text-foreground">
                 <input
                     type="checkbox"
                     name="isPopular"
                     defaultChecked={initialData?.isPopular ?? false}
-                    className="w-4 h-4 text-yellow-500 focus:ring-yellow-500 bg-gray-900 border-gray-700 rounded"
+                    className="w-4 h-4 text-yellow-600 focus:ring-yellow-500 bg-[var(--surface-2)] border-[var(--line)] rounded"
                 />
                 <span>Mark as &quot;Popular&quot; (highlighted badge)</span>
             </label>
@@ -110,7 +110,7 @@ export default function PricingForm({ mode = "create", planId, initialData }: Pr
             <button
                 type="submit"
                 disabled={isPending}
-                className="w-full bg-white text-black font-bold py-3 rounded mt-4 hover:bg-gray-200 transition disabled:opacity-50"
+                className="w-full bg-accent-violet text-white font-bold py-3 rounded mt-4 hover:opacity-90 transition disabled:opacity-50"
             >
                 {isPending ? "Saving..." : mode === "create" ? "Create Pricing Plan" : "Save Changes"}
             </button>

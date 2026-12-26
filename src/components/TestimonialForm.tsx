@@ -36,12 +36,12 @@ export default function TestimonialForm({ mode = "create", testimonialId, initia
     }
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl bg-black p-8 rounded-lg border border-gray-800">
+        <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl bg-surface p-8 rounded-lg border border-[var(--line)]">
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Reviewer Profile Image</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Reviewer Profile Image</label>
                 <div className="flex items-center space-x-4">
                     {imageUrl && (
-                        <img src={imageUrl} alt="Profile" className="w-16 h-16 rounded-full object-cover border border-gray-700" />
+                        <img src={imageUrl} alt="Profile" className="w-16 h-16 rounded-full object-cover border border-[var(--line)]" />
                     )}
                     <CldUploadWidget
                         uploadPreset="ml_default"
@@ -55,7 +55,7 @@ export default function TestimonialForm({ mode = "create", testimonialId, initia
                             <button
                                 type="button"
                                 onClick={() => open?.()}
-                                className="bg-gray-800 text-sm hover:bg-gray-700 text-white font-bold py-2 px-4 rounded border border-gray-700 transition"
+                                className="bg-[var(--surface-2)] text-sm hover:opacity-80 text-foreground font-bold py-2 px-4 rounded border border-[var(--line)] transition"
                             >
                                 {imageUrl ? "Change Image" : "Upload Image"}
                             </button>
@@ -65,27 +65,27 @@ export default function TestimonialForm({ mode = "create", testimonialId, initia
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Reviewer Name</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Reviewer Name</label>
                 <input
                     name="name"
                     required
                     defaultValue={initialData?.name || "Client"}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Reviewer Title/Company</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Reviewer Title/Company</label>
                 <input
                     name="company"
                     required
                     defaultValue={initialData?.company || "Verified Review"}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Rating (1-5)</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Rating (1-5)</label>
                 <input
                     type="number"
                     name="rating"
@@ -93,24 +93,24 @@ export default function TestimonialForm({ mode = "create", testimonialId, initia
                     max="5"
                     required
                     defaultValue={initialData?.rating || 5}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Review Text</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Review Text</label>
                 <textarea
                     name="text"
                     required
                     rows={4}
                     defaultValue={initialData?.text || ""}
-                    className="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white"
+                    className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded p-2 text-foreground"
                     placeholder="Clean design and fast delivery. Highly recommend."
                 />
             </div>
 
             {mode === "edit" && (
-                <label className="flex items-center gap-2 text-sm text-gray-300">
+                <label className="flex items-center gap-2 text-sm text-foreground">
                     <input type="checkbox" name="isVisible" defaultChecked={initialData?.isVisible ?? true} className="w-4 h-4" />
                     Show this review on the site
                 </label>
@@ -119,7 +119,7 @@ export default function TestimonialForm({ mode = "create", testimonialId, initia
             <button
                 type="submit"
                 disabled={isPending}
-                className="w-full bg-white text-black font-bold py-3 rounded mt-6 hover:bg-gray-200 transition disabled:opacity-50"
+                className="w-full bg-accent-violet text-white font-bold py-3 rounded mt-6 hover:opacity-90 transition disabled:opacity-50"
             >
                 {isPending ? "Saving..." : mode === "edit" ? "Update Testimonial" : "Save Testimonial"}
             </button>

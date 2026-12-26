@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function BackToTop() {
     const [visible, setVisible] = useState(false);
+    const pathname = usePathname();
 
     useEffect(() => {
         const onScroll = () => setVisible(window.scrollY > 600);
         window.addEventListener("scroll", onScroll, { passive: true });
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
+
+    if (pathname?.startsWith("/admin")) return null; // the dashboard has its own header
 
     return (
         <AnimatePresence>

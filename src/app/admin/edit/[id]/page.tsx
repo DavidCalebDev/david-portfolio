@@ -13,8 +13,8 @@ export default async function EditProjectPage({ params }: { params: { id: string
     return (
         <div>
             <div className="flex items-center space-x-4 mb-6">
-                <Link href="/admin" className="text-gray-400 hover:text-white">&larr; Back</Link>
-                <h1 className="text-3xl font-bold">Edit Project</h1>
+                <Link href="/admin" className="text-muted hover:text-foreground">&larr; Back</Link>
+                <h1 className="font-serif text-3xl font-bold">Edit Project</h1>
             </div>
             <ProjectForm
                 mode="edit"

@@ -13,7 +13,7 @@ export default async function EditPricingPlanPage({ params }: { params: { id: st
 
     return (
         <div>
-            <h1 className="text-3xl font-bold text-white mb-8">Edit Pricing Plan</h1>
+            <h1 className="font-serif text-3xl font-bold text-foreground mb-8">Edit Pricing Plan</h1>
             <PricingForm
                 mode="edit"
                 planId={plan.id}

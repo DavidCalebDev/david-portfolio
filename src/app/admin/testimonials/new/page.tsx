@@ -5,10 +5,10 @@ export default function NewTestimonialPage() {
     return (
         <div>
             <div className="mb-8">
-                <Link href="/admin/testimonials" className="text-gray-400 hover:text-white transition">
+                <Link href="/admin/testimonials" className="text-muted hover:text-foreground transition">
                     ← Back to Testimonials
                 </Link>
-                <h1 className="text-3xl font-bold text-white mt-4">Add New Testimonial</h1>
+                <h1 className="font-serif text-3xl font-bold text-foreground mt-4">Add New Testimonial</h1>
             </div>
 
             <TestimonialForm />

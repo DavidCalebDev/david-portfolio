@@ -30,6 +30,8 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
 
     const linkHref = (href: string) => (isHome ? href : `/${href}`);
 
+    if (pathname?.startsWith("/admin")) return null; // the dashboard has its own header
+
     return (
         <>
         <header

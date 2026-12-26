@@ -6,9 +6,9 @@ export default async function InquiriesPage() {
 
     return (
         <div>
-            <h1 className="text-3xl font-bold mb-6">Client Inquiries</h1>
+            <h1 className="font-serif text-3xl font-bold mb-6">Client Inquiries</h1>
             {inquiries.length === 0 ? (
-                <p className="text-gray-500">No inquiries yet.</p>
+                <p className="text-muted">No inquiries yet.</p>
             ) : (
                 <div className="grid gap-6">
                     {inquiries.map((inq) => (

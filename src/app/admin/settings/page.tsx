@@ -7,8 +7,8 @@ export default async function SettingsPage() {
     return (
         <div>
             <div className="mb-6">
-                <h1 className="text-3xl font-bold">Site Profile Settings</h1>
-                <p className="text-gray-400 mt-2">Update your homepage hero section here.</p>
+                <h1 className="font-serif text-3xl font-bold">Site Profile Settings</h1>
+                <p className="text-muted mt-2">Update your homepage hero section here.</p>
             </div>
 
             <SettingsForm settings={settings} />

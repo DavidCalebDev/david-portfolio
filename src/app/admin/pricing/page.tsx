@@ -8,15 +8,15 @@ export default async function PricingAdminPage() {
     return (
         <div>
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-3xl font-bold text-white">Manage Pricing Plans</h1>
-                <Link href="/admin/pricing/new" className="bg-white text-black px-6 py-2 rounded font-bold hover:bg-gray-200 transition">
+                <h1 className="font-serif text-3xl font-bold text-foreground">Manage Pricing Plans</h1>
+                <Link href="/admin/pricing/new" className="bg-accent-violet text-white px-6 py-2 rounded font-bold hover:opacity-90 transition">
                     + Add Plan
                 </Link>
             </div>
 
-            <div className="bg-black border border-gray-800 rounded-lg overflow-hidden">
+            <div className="bg-surface border border-[var(--line)] rounded-lg overflow-x-auto">
                 <table className="w-full text-left">
-                    <thead className="bg-gray-900 text-gray-400">
+                    <thead className="bg-[var(--surface-2)] text-muted">
                         <tr>
                             <th className="p-4">Order Index</th>
                             <th className="p-4">Plan Name</th>
@@ -24,14 +24,14 @@ export default async function PricingAdminPage() {
                             <th className="p-4 text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-800 text-gray-300">
+                    <tbody className="divide-y divide-[var(--line)] text-foreground">
                         {plans.map((p) => (
-                            <tr key={p.id} className="hover:bg-gray-900/50 transition">
-                                <td className="p-4 font-bold text-gray-500">{p.order}</td>
-                                <td className="p-4 font-medium text-white">{p.name}</td>
-                                <td className="p-4 text-green-400 font-bold">{p.price}</td>
+                            <tr key={p.id} className="hover:bg-[var(--surface-2)] transition">
+                                <td className="p-4 font-bold text-muted">{p.order}</td>
+                                <td className="p-4 font-medium text-foreground">{p.name}</td>
+                                <td className="p-4 text-green-600 font-bold">{p.price}</td>
                                 <td className="p-4 text-right space-x-3">
-                                    <Link href={`/admin/pricing/edit/${p.id}`} className="text-blue-400 hover:underline">
+                                    <Link href={`/admin/pricing/edit/${p.id}`} className="text-accent-violet hover:underline">
                                         Edit
                                     </Link>
                                     <form action={deletePricingPlan.bind(null, p.id)} className="inline-block">
@@ -42,7 +42,7 @@ export default async function PricingAdminPage() {
                         ))}
                         {plans.length === 0 && (
                             <tr>
-                                <td colSpan={4} className="p-8 text-center text-gray-500">No pricing plans found. Generate default ones by visiting the live homepage!</td>
+                                <td colSpan={4} className="p-8 text-center text-muted">No pricing plans found. Generate default ones by visiting the live homepage!</td>
                             </tr>
                         )}
                     </tbody>
