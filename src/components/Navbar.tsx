@@ -30,6 +30,7 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
     const linkHref = (href: string) => (isHome ? href : `/${href}`);
 
     return (
+        <>
         <header
             className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${scrolled ? "glass" : "bg-transparent"
                 }`}
@@ -63,21 +64,23 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
                 </div>
             </nav>
 
+        </header>
+
             <AnimatePresence>
                 {mobileOpen && (
                     <div
                         className="fixed inset-0 z-50 bg-background md:hidden overflow-hidden"
-                        style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 2rem)" }}
+                        style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
                     >
                         <motion.div
                             initial={{ x: "100%" }}
                             animate={{ x: 0 }}
                             exit={{ x: "100%" }}
                             transition={{ type: "tween", duration: 0.3 }}
-                            className="flex flex-col px-8 py-8 h-full"
+                            className="flex flex-col px-6 py-4 h-full"
                         >
-                            <div className="flex justify-between items-center mb-14">
-                                <span className="font-display font-bold text-lg">{name}</span>
+                            <div className="flex justify-between items-center h-10 mb-14">
+                                <span className="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight"><Logo />{name}</span>
                                 <button onClick={() => setMobileOpen(false)} aria-label="Close menu" className="p-2 glass rounded-full">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -104,6 +107,6 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
                     </div>
                 )}
             </AnimatePresence>
-        </header>
+        </>
     );
 }
