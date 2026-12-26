@@ -75,10 +75,9 @@ export default async function ProjectDetail({ params }: { params: { slug: string
                             <Image src={url} alt={`${project.title} image ${idx + 1}`} fill className="object-cover" sizes="(max-width: 768px) 100vw, 896px" />
                         </div>
                     ))}
-                    {project.galleryUrls.length === 0 && (
-                        <div className="w-full h-96 glass rounded-2xl flex items-center justify-center text-muted">
-                            No gallery images provided.
-                        </div>
+                    {project.galleryUrls.length === 0 && project.thumbnailUrl && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={project.thumbnailUrl} alt={project.title} className="w-full h-auto rounded-2xl" />
                     )}
                 </div>
             </div>

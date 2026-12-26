@@ -91,62 +91,27 @@ export async function updateProject(id: string, formData: FormData, galleryUrls:
     redirect("/admin");
 }
 
-const OLD_DEMO_TITLES_MATCH = ["fitness gym", "real estate website", "barber booking", "restaurant website"];
-
-async function swapInNewDemoProjects() {
-    const existing = await prisma.project.findMany();
-    const toRemove = existing.filter((p) =>
-        OLD_DEMO_TITLES_MATCH.some((needle) => p.title.toLowerCase().includes(needle))
-    );
-    if (toRemove.length === 0) return;
-
-    await prisma.project.deleteMany({ where: { id: { in: toRemove.map((p) => p.id) } } });
-
-    await prisma.project.createMany({
-        data: [
-            {
-                title: "Aura Salon",
-                slug: "aura-salon",
-                description: "A clean, modern booking-style website concept for a wellness and hair salon brand, built around service showcasing and an easy appointment flow.",
-                client: "Demo Project",
-                categories: ["Local Business Website", "UI/UX Design"],
-                technologies: ["Next.js", "Tailwind CSS"],
-                thumbnailUrl: "/images/projects/aura-salon.jpg",
-                galleryUrls: [],
-                isPublished: true,
-                isFeatured: true,
-            },
-            {
-                title: "The Bistro",
-                slug: "the-bistro",
-                description: "A warm, appetite-driven restaurant website concept built to highlight the menu, atmosphere, and reservation flow for a fine-dining brand.",
-                client: "Demo Project",
-                categories: ["Restaurant Website", "Landing Pages"],
-                technologies: ["Next.js", "Tailwind CSS"],
-                thumbnailUrl: "/images/projects/the-bistro.jpg",
-                galleryUrls: [],
-                isPublished: true,
-                isFeatured: true,
-            },
-            {
-                title: "TRUSTA",
-                slug: "trusta",
-                description: "A professional business architecture and consulting website concept emphasizing credibility, scalable strategy, and modern digital solutions.",
-                client: "Demo Project",
-                categories: ["Business Website", "UI/UX Design"],
-                technologies: ["Next.js", "Tailwind CSS"],
-                thumbnailUrl: "/images/projects/trusta.jpg",
-                galleryUrls: [],
-                isPublished: true,
-                isFeatured: true,
-            },
-        ],
+// Removes the extra copies of the three demo projects created by an earlier one-off swap.
+// Keeps the most recently edited copy of each, so repeat or parallel runs pick the same one.
+async function removeDuplicateDemoProjects() {
+    const copies = await prisma.project.findMany({
+        where: { slug: { in: ["aura-salon", "the-bistro", "trusta"] } },
+        orderBy: [{ updatedAt: "desc" }, { id: "asc" }],
     });
+    const seen = new Set<string>();
+    const extraIds: string[] = [];
+    for (const copy of copies) {
+        if (seen.has(copy.slug)) extraIds.push(copy.id);
+        else seen.add(copy.slug);
+    }
+    if (extraIds.length) {
+        await prisma.project.deleteMany({ where: { id: { in: extraIds } } });
+    }
 }
 
 // Public-facing fetch: defaults to published-only. Admin screens pass includeDrafts: true explicitly.
 export async function getProjects({ includeDrafts = false }: { includeDrafts?: boolean } = {}) {
-    await swapInNewDemoProjects();
+    await removeDuplicateDemoProjects();
 
     return await prisma.project.findMany({
         where: includeDrafts ? {} : { isPublished: true },
