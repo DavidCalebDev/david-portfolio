@@ -40,7 +40,7 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
             style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
         >
             <nav className="flex items-center justify-between px-6 lg:px-24 py-4 max-w-7xl mx-auto">
-                <Link href="/" className="flex items-center gap-2.5">
+                <Link href="/" onClick={() => sessionStorage.removeItem("home-scroll")} className="flex items-center gap-2.5">
                     <Logo />
                     <span className="font-display font-bold text-lg tracking-tight">{name}</span>
                 </Link>

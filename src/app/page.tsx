@@ -1,5 +1,6 @@
 import Logo from "../components/Logo";
 import FooterMenu from "../components/FooterMenu";
+import ScrollKeeper from "../components/ScrollKeeper";
 import Hero from "../components/Hero";
 import ProjectsGrid from "../components/ProjectsGrid";
 import ServicesSection from "../components/ServicesSection";
@@ -129,6 +130,7 @@ export default async function Home() {
 
     return (
         <main className="relative bg-background transition-colors duration-500">
+            <ScrollKeeper />
             <div id="home">
                 <Hero settings={settings} aboutSettings={aboutSettings} />
             </div>
