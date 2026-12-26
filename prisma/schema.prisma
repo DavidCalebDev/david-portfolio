@@ -48,6 +48,7 @@ model SiteSettings {
   statDedicationLabel String @default("Dedication")
   createdAt      DateTime? @default(now())
   photoVersion   Int      @default(0)
+  reviewsVersion Int      @default(0)
 }
 
 model Inquiry {

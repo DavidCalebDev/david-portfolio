@@ -22,6 +22,13 @@ export async function getTestimonials() {
 
 // Public use: only approved testimonials should ever reach the homepage.
 export async function getVisibleTestimonials() {
+    // One-time: bring back reviews that were public before approval filtering was added.
+    const settings = await prisma.siteSettings.findFirst();
+    if (settings && (settings.reviewsVersion ?? 0) < 1) {
+        await prisma.testimonial.updateMany({ data: { isVisible: true } });
+        await prisma.siteSettings.update({ where: { id: settings.id }, data: { reviewsVersion: 1 } });
+    }
+
     return prisma.testimonial.findMany({
         where: { isVisible: true },
         orderBy: { createdAt: "desc" }

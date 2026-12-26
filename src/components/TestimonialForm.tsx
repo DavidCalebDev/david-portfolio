@@ -13,6 +13,7 @@ type Props = {
         text: string;
         rating: number;
         imageUrl?: string | null;
+        isVisible?: boolean;
     };
 };
 
@@ -107,6 +108,13 @@ export default function TestimonialForm({ mode = "create", testimonialId, initia
                     placeholder="Clean design and fast delivery. Highly recommend."
                 />
             </div>
+
+            {mode === "edit" && (
+                <label className="flex items-center gap-2 text-sm text-gray-300">
+                    <input type="checkbox" name="isVisible" defaultChecked={initialData?.isVisible ?? true} className="w-4 h-4" />
+                    Show this review on the site
+                </label>
+            )}
 
             <button
                 type="submit"
