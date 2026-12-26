@@ -3,7 +3,6 @@
 import { signIn } from "next-auth/react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Logo from "@/components/Logo";
 
 export default function LoginPage() {
     const [username, setUsername] = useState("");
@@ -39,7 +38,6 @@ export default function LoginPage() {
             <div className="w-full max-w-md">
                 <div className="bg-surface border border-[var(--line)] rounded-2xl p-8 shadow-glow">
                     <div className="text-center mb-8">
-                        <Logo className="h-10 w-auto mx-auto mb-5" />
                         <h1 className="text-3xl font-serif font-semibold text-foreground mb-2">Admin Login</h1>
                         <p className="text-muted text-sm">Sign in to manage your portfolio</p>
                     </div>

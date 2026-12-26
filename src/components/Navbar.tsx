@@ -20,6 +20,7 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
     const [mobileOpen, setMobileOpen] = useState(false);
     const pathname = usePathname();
     const isHome = pathname === "/";
+    const isLogin = pathname === "/login"; // login page shows only logo and theme toggle
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
@@ -42,7 +43,7 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
                     <span className="font-display font-bold text-lg tracking-tight">{name}</span>
                 </Link>
 
-                <div className="hidden md:flex items-center gap-8">
+                <div className={isLogin ? "hidden" : "hidden md:flex items-center gap-8"}>
                     {links.map((l) => (
                         <a key={l.href} href={linkHref(l.href)} className="text-sm text-muted hover:text-foreground transition-colors">
                             {l.label}
@@ -54,7 +55,7 @@ export default function Navbar({ name = "David Caleb" }: { name?: string }) {
                     <ThemeToggle />
                     <button
                         onClick={() => setMobileOpen(true)}
-                        className="md:hidden p-2 glass rounded-full"
+                        className={isLogin ? "hidden" : "md:hidden p-2 glass rounded-full"}
                         aria-label="Open menu"
                     >
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
