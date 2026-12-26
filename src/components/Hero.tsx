@@ -46,11 +46,6 @@ export default function Hero({ settings, aboutSettings }: { settings: SettingsPr
 
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-16">
                 <div className="flex-1 space-y-6 max-w-2xl">
-                    <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-xs tracking-wide text-muted">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan animate-pulse" />
-                        Available for new projects
-                    </div>
-
                     <h1 className="font-serif font-semibold text-5xl md:text-7xl tracking-tight leading-[1.08] flex flex-wrap gap-x-[0.22em] gap-y-1">
                         {settings.name.split(" ").map((word, idx) => (
                             <span key={idx} className="overflow-hidden inline-flex pb-2">
