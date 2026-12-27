@@ -7,9 +7,9 @@ export default async function AdminFaqsPage() {
 
     return (
         <div>
-            <div className="flex justify-between items-center mb-8">
+            <div className="flex flex-wrap gap-3 justify-between items-center mb-8">
                 <h1 className="font-serif text-3xl font-bold text-foreground">Manage FAQs</h1>
-                <Link href="/admin/faqs/new" className="bg-accent-violet text-white px-6 py-2 rounded font-bold hover:opacity-90 transition">
+                <Link href="/admin/faqs/new" className="whitespace-nowrap bg-accent-violet text-white px-6 py-2 rounded font-bold hover:opacity-90 transition">
                     + Add FAQ
                 </Link>
             </div>

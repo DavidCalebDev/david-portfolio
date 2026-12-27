@@ -7,9 +7,9 @@ export default async function AdminProcessPage() {
 
     return (
         <div>
-            <div className="flex justify-between items-center mb-8">
+            <div className="flex flex-wrap gap-3 justify-between items-center mb-8">
                 <h1 className="font-serif text-3xl font-bold text-foreground">Manage Workflows / Processes</h1>
-                <Link href="/admin/process/new" className="bg-accent-violet text-white px-6 py-2 rounded font-bold hover:opacity-90 transition">
+                <Link href="/admin/process/new" className="whitespace-nowrap bg-accent-violet text-white px-6 py-2 rounded font-bold hover:opacity-90 transition">
                     + Add Step
                 </Link>
             </div>

@@ -1,15 +1,9 @@
-import { getProjects, deleteProject } from "@/actions/projects";
+import { getProjects } from "@/actions/projects";
 import Link from "next/link";
-import DeleteButton from "@/components/DeleteButton";
+import DeleteProjectButton from "@/components/DeleteProjectButton";
 
 export default async function AdminDashboard() {
-    const projects = await getProjects();
-
-    async function handleDelete(formData: FormData) {
-        "use server";
-        const id = formData.get("id") as string;
-        await deleteProject(id);
-    }
+    const projects = await getProjects({ includeDrafts: true });
 
     return (
         <div>
@@ -33,66 +27,35 @@ export default async function AdminDashboard() {
                 </div>
             </div>
 
-            <div className="flex justify-between items-center mb-6">
-                <h1 className="font-serif text-3xl font-bold">Manage Projects</h1>
-                <Link href="/admin/new" className="bg-accent-violet text-white px-4 py-2 rounded font-medium hover:opacity-90 transition">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
+                <h1 className="font-serif text-3xl font-bold whitespace-nowrap">Manage Projects</h1>
+                <Link href="/admin/new" className="text-center whitespace-nowrap bg-accent-violet text-white px-5 py-3 rounded-lg font-semibold hover:opacity-90 transition">
                     + Add New Project
                 </Link>
             </div>
 
-            <div className="bg-surface p-6 rounded-lg border border-[var(--line)]">
-                {projects.length === 0 ? (
-                    <p className="text-muted">No projects found. Create one above.</p>
-                ) : (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse">
-                            <thead>
-                                <tr className="border-b border-[var(--line)]">
-                                    <th className="py-3 px-4">Title</th>
-                                    <th className="py-3 px-4">Client</th>
-                                    <th className="py-3 px-4">Images</th>
-                                    <th className="py-3 px-4">Date</th>
-                                    <th className="py-3 px-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {projects.map((project) => (
-                                    <tr key={project.id} className="border-b border-[var(--line)] hover:bg-[var(--surface-2)] transition">
-                                        <td className="py-3 px-4 font-medium">
-                                            {project.title}
-                                            <div className="flex space-x-2 mt-1 text-xs">
-                                                {project.isFeatured && <span className="bg-yellow-500/20 text-yellow-600 px-2 py-0.5 rounded font-bold">Featured</span>}
-                                                {project.isPublished ? <span className="bg-green-500/20 text-green-500 px-2 py-0.5 rounded">Live</span> : <span className="bg-red-500/20 text-red-500 px-2 py-0.5 rounded">Draft</span>}
-                                            </div>
-                                        </td>
-                                        <td className="py-3 px-4 text-muted">{project.client || "N/A"}</td>
-                                        <td className="py-3 px-4 text-muted">{project.galleryUrls.length}</td>
-                                        <td className="py-3 px-4 text-muted">{new Date(project.createdAt).toLocaleDateString()}</td>
-                                        <td className="py-3 px-4 text-right">
-                                            <div className="flex justify-end items-center space-x-3">
-                                                <Link
-                                                    href={`/projects/${project.slug}`}
-                                                    target="_blank"
-                                                    className="text-green-600 hover:text-green-700 text-sm"
-                                                >
-                                                    View
-                                                </Link>
-                                                <Link href={`/admin/edit/${project.id}`} className="text-accent-violet hover:opacity-80 text-sm">
-                                                    Edit
-                                                </Link>
-                                                <form action={handleDelete}>
-                                                    <input type="hidden" name="id" value={project.id} />
-                                                    <DeleteButton />
-                                                </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                )}
-            </div>
+            {projects.length === 0 && <p className="text-muted">No projects found. Create one above.</p>}
+
+            <ul className="space-y-4">
+                {projects.map((project) => (
+                    <li key={project.id} className="bg-surface border border-[var(--line)] rounded-xl p-5">
+                        <p className="font-semibold text-lg">{project.title}</p>
+                        <p className="text-muted text-sm mt-1">
+                            {project.client || "N/A"} &bull; {project.galleryUrls.length} images &bull; {new Date(project.createdAt).toLocaleDateString()}
+                        </p>
+                        <div className="flex gap-2 mt-2 text-xs">
+                            {project.isFeatured && <span className="bg-yellow-500/20 text-yellow-600 px-2 py-0.5 rounded font-bold">Featured</span>}
+                            {project.isPublished ? <span className="bg-green-500/20 text-green-600 px-2 py-0.5 rounded">Live</span> : <span className="bg-red-500/20 text-red-500 px-2 py-0.5 rounded">Draft</span>}
+                        </div>
+                        {/* Plain links: a full page load is the most reliable on phones */}
+                        <div className="grid grid-cols-3 gap-2 mt-4">
+                            <a href={`/projects/${project.slug}`} className="text-center py-3 rounded-lg border border-[var(--line)] text-sm font-semibold">View</a>
+                            <a href={`/admin/edit/${project.id}`} className="text-center py-3 rounded-lg bg-accent-violet text-white text-sm font-semibold">Edit</a>
+                            <DeleteProjectButton id={project.id} title={project.title} />
+                        </div>
+                    </li>
+                ))}
+            </ul>
         </div>
     );
 }
