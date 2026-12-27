@@ -16,7 +16,7 @@ export async function getResumeData() {
                     {
                         role: "Founder & Lead Developer",
                         company: "FixHub Technology",
-                        duration: "2023 - Present",
+                        duration: "2023 to Present",
                         description: "Founded and independently operate a digital services agency delivering website development and graphic design to clients. Designed and developed 5+ client websites from scratch including service pages, landing pages, and appointment booking systems. Created visual branding identities for 10+ small businesses."
                     },
                     {

@@ -13,7 +13,7 @@ async function requireAdmin() {
 }
 
 const DEFAULT_FEATURES: Record<string, string[]> = {
-    basic: ["Single-page landing page", "Fast delivery (24–72 hrs)", "Mobile responsive", "Basic SEO optimization"],
+    basic: ["Single-page landing page", "Fast delivery (24 to 72 hrs)", "Mobile responsive", "Basic SEO optimization"],
     pro: ["Multi-page business website", "Custom UI design", "Speed optimization", "Contact form integration"],
     premium: ["Full custom web solution", "Advanced features & animations", "CMS integration", "SEO optimization"],
     ultra: ["Full-scale custom platform", "E-commerce ready", "Priority support", "Ongoing maintenance"],

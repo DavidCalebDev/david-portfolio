@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 const services = [
-    { title: "Website Development", desc: "Fast, modern, fully custom websites built with the latest frameworks — no cookie-cutter templates." },
+    { title: "Website Development", desc: "Fast, modern, fully custom websites built with the latest frameworks, with no cookie-cutter templates." },
     { title: "Business Website Design", desc: "Professional sites that establish credibility and turn visitors into customers." },
     { title: "Landing Page Development", desc: "High-converting single-page designs built specifically to drive action." },
     { title: "UI/UX Design", desc: "Clean, intuitive interfaces designed around how real people actually use your product." },

@@ -84,7 +84,7 @@ export default function ProjectForm({ mode = "create", projectId, initialData }:
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Slug (URL) — auto-generated from title</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Slug (URL)</label>
                 <input
                     name="slug"
                     required

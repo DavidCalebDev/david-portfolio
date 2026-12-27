@@ -134,7 +134,7 @@ export default function Hero({ settings, aboutSettings }: { settings: SettingsPr
                     <div className="relative w-56 h-72 sm:w-64 sm:h-80 md:w-80 md:h-[26rem] lg:w-96 lg:h-[30rem] rounded-3xl overflow-hidden glass shadow-glow">
                         <Image
                             src={settings.profileImage}
-                            alt={`${settings.name} - Profile`}
+                            alt={`${settings.name} profile photo`}
                             fill
                             className="object-cover object-top"
                             priority

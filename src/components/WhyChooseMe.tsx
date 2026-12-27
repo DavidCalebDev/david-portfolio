@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 const reasons = [
-    "Fast delivery (24–72 hours)",
+    "Fast delivery (24 to 72 hours)",
     "Clean modern design",
     "Affordable pricing",
     "Mobile-friendly"

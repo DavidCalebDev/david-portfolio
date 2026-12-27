@@ -12,8 +12,8 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-serif", weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
-    title: "David Caleb — Web Developer & Digital Designer",
-    description: "David Caleb builds modern, high-performance websites and digital experiences — web development, UI/UX, and graphic design.",
+    title: "David Caleb | Web Developer & Digital Designer",
+    description: "David Caleb builds modern, high-performance websites and digital experiences: web development, UI/UX, and graphic design.",
 };
 
 export default function RootLayout({
