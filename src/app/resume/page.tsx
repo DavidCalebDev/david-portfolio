@@ -1,6 +1,6 @@
+import BackButton from "@/components/BackButton";
 import { getResumeData } from "@/actions/resume";
 import { getProjects } from "@/actions/projects";
-import Link from "next/link";
 import { Metadata } from "next";
 import PrintButton from "@/components/PrintButton";
 
@@ -24,9 +24,7 @@ export default async function ResumePage() {
     return (
         <main className="min-h-screen bg-background pb-24 print:bg-white print:text-black print:p-0 print:m-0">
             <nav className="px-6 md:px-12 pt-24 md:pt-28 mb-8 print:hidden">
-                <Link href="/" className="text-muted hover:text-foreground transition-colors font-medium">
-                    &larr; Back to Portfolio
-                </Link>
+                <BackButton href="/" />
             </nav>
 
             <div className="max-w-4xl mx-auto px-6 md:px-12 print:px-0 print:max-w-full">

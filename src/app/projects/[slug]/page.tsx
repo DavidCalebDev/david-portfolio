@@ -1,6 +1,6 @@
+import BackButton from "@/components/BackButton";
 import type { Metadata } from 'next';
 import Image from "next/image";
-import Link from "next/link";
 import { getProjectBySlug } from "@/actions/projects";
 import { notFound } from "next/navigation";
 
@@ -30,9 +30,7 @@ export default async function ProjectDetail({ params }: { params: { slug: string
     return (
         <main className="min-h-screen bg-background py-28 px-6 lg:px-24">
             <div className="max-w-4xl mx-auto space-y-8">
-                <Link href="/" className="text-muted hover:text-foreground transition-colors text-sm">
-                    &larr; Back to Portfolio
-                </Link>
+                <BackButton href="/" />
                 <h1 className="text-4xl md:text-6xl font-display font-bold bg-text-gradient bg-clip-text text-transparent">{project.title}</h1>
                 <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
                     <p>Client: {project.client || "Personal Project"}</p>
