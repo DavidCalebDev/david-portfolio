@@ -8,6 +8,7 @@ export default function LoginPage() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const router = useRouter();
 
@@ -68,15 +69,29 @@ export default function LoginPage() {
                             <label htmlFor="password" className="block text-sm font-medium text-muted mb-2">
                                 Password
                             </label>
+                            <div className="relative">
                             <input
                                 id="password"
-                                type="password"
+                                type={showPassword ? "text" : "password"}
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
-                                className="w-full px-4 py-3 bg-background border border-[var(--line)] rounded-xl text-foreground placeholder:text-muted/60 focus:outline-none focus:border-accent-violet focus:ring-1 focus:ring-accent-violet transition"
+                                className="w-full pl-4 pr-12 py-3 bg-background border border-[var(--line)] rounded-xl text-foreground placeholder:text-muted/60 focus:outline-none focus:border-accent-violet focus:ring-1 focus:ring-accent-violet transition"
                                 placeholder="Enter your password"
                             />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
+                                    className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-muted hover:text-foreground"
+                                >
+                                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                                        <circle cx={12} cy={12} r={3} />
+                                        {showPassword && <path strokeLinecap="round" d="M4 4l16 16" />}
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
 
                         <button
